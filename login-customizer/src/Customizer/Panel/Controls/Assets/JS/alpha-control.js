@@ -9,12 +9,12 @@ jQuery(document).ready(function($) {
 		if (this._alpha < 1) {
 			return this.toCSS('rgba', this._alpha).replace(/\s+/g, '');
 		}
-		var hex = parseInt(this._color, 10).toString(16);
+		let hex = Number.parseInt(this._color, 10).toString(16);
 		if (this.error) {
 			return '';
 		}
 		if (hex.length < 6) {
-			for (var i = 6 - hex.length - 1; i >= 0; i--) {
+			for (let i = 6 - hex.length - 1; i >= 0; i--) {
 				hex = '0' + hex;
 			}
 		}
@@ -22,11 +22,11 @@ jQuery(document).ready(function($) {
 	};
 
 	$('.logincust-color-control').each(function() {
-		var $control = $(this),
-			value = $control.val().replace(/\s+/g, '');
+		const $control = $(this);
+		const value = $control.val().replace(/\s+/g, '');
 		// Manage Palettes
-		var palette_input = $control.attr('data-palette');
-		var palette = '';
+		const palette_input = $control.attr('data-palette');
+		let palette = '';
 		if (palette_input === '0') {
 			palette = false;
 		} else if (palette_input === '1') {
@@ -35,30 +35,27 @@ jQuery(document).ready(function($) {
 			palette = $control.attr('data-palette').split(',');
 		}
 		$control.wpColorPicker({ // change some things with the color picker
-			// clear: function(event, ui) {
-				// TODO reset Alpha Slider to 100
-			// },
 			change: function(event, ui) {
 				// send ajax request to wp.customizer to enable Save & Publish button
-				var _new_value = $control.val();
-				var key = $control.attr('data-customize-setting-link');
+				const _new_value = $control.val();
+				const key = $control.attr('data-customize-setting-link');
 				wp.customize(key, function(obj) {
 					obj.set(_new_value);
 				});
 				// change the background color of our transparency container whenever a color is updated
-				var $transparency = $control.parents('.wp-picker-container:first').find('.transparency');
+				const $transparency = $control.parents('.wp-picker-container:first').find('.transparency');
 				// we only want to show the color at 100% alpha
 				$transparency.css('backgroundColor', ui.color.toString('no-alpha'));
 			},
 			palettes: palette // remove the color palettes
 		});
 		$('<div class="logincust-alpha-container"><div class="slider-alpha"></div><div class="transparency"></div></div>').appendTo($control.parents('.wp-picker-container'));
-		var $alpha_slider = $control.parents('.wp-picker-container:first').find('.slider-alpha');
+		const $alpha_slider = $control.parents('.wp-picker-container:first').find('.slider-alpha');
 		// if in format RGBA - grab A channel value
-		var alpha_val = '';
-		if (value.match(/rgba\(\d+\,\d+\,\d+\,([^\)]+)\)/)) {
-			alpha_val = parseFloat(value.match(/rgba\(\d+\,\d+\,\d+\,([^\)]+)\)/)[1]) * 100;
-			alpha_val = parseInt(alpha_val);
+		let alpha_val = '';
+		if (value.match(/rgba\(\d+,\d+,\d+,([^)]+)\)/)) {
+			alpha_val = Number.parseFloat(value.match(/rgba\(\d+,\d+,\d+,([^)]+)\)/)[1]) * 100;
+			alpha_val = Number.parseInt(alpha_val);
 		} else {
 			alpha_val = 100;
 		}
@@ -66,14 +63,14 @@ jQuery(document).ready(function($) {
 			slide: function(event, ui) {
 				$(this).find('.ui-slider-handle').text(ui.value); // show value on slider handle
 				// send ajax request to wp.customizer to enable Save & Publish button
-				var _new_value = $control.val();
-				var key = $control.attr('data-customize-setting-link');
+				const _new_value = $control.val();
+				const key = $control.attr('data-customize-setting-link');
 				wp.customize(key, function(obj) {
 					obj.set(_new_value);
 				});
 			},
 			create: function() {
-				var v = $(this).slider('value');
+				const v = $(this).slider('value');
 				$(this).find('.ui-slider-handle').text(v);
 			},
 			value: alpha_val,
@@ -83,16 +80,16 @@ jQuery(document).ready(function($) {
 			max: 100
 		}); // slider
 		$alpha_slider.slider().on('slidechange', function(event, ui) {
-			var new_alpha_val = parseFloat(ui.value),
-				iris = $control.data('a8cIris'),
-				color_picker = $control.data('wpWpColorPicker');
-			iris._color._alpha = new_alpha_val / 100.0;
+			const new_alpha_val = Number.parseFloat(ui.value);
+			const iris = $control.data('a8cIris');
+			const color_picker = $control.data('wpWpColorPicker');
+			iris._color._alpha = new_alpha_val / 100;
 			$control.val(iris._color.toString());
 			color_picker.toggler.css({
 				backgroundColor: $control.val()
 			});
 			// fix relationship between alpha slider and the 'side slider not updating.
-			var get_val = $control.val();
+			const get_val = $control.val();
 			$($control).wpColorPicker('color', get_val);
 		});
 	}); // each

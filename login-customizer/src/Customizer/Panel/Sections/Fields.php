@@ -13,14 +13,16 @@
  */
 namespace LoginCustomizer\Customizer\Panel\Sections;
 
+defined( 'ABSPATH' ) || exit;
+
 use LoginCustomizer\Customizer\Panel\Controls\Padding;
 use LoginCustomizer\Customizer\Panel\Controls\Toggle;
 use LoginCustomizer\Customizer\Panel\Controls\Range_Slider;
 
 /**
  * Fields Section in customizer
- * 
- * @version 2.2.0
+ *
+ * @version 2.6.0
  */
 class Fields{
 
@@ -383,6 +385,141 @@ class Fields{
 						'max'    => 100,
 						'step'   => 1,
 					),
+				)
+			)
+		);
+
+		$wp_customize->add_setting(
+			'login_customizer_options[logincust_uname_email_login]',
+			array(
+				'default'           => '',
+				'type'              => 'option',
+				'capability'        => 'edit_theme_options',
+				'sanitize_callback' => 'sanitize_text_field',
+				'transport'         => 'postMessage',
+			)
+		);
+
+		$wp_customize->add_control(
+			'login_customizer_options[logincust_uname_email_login]',
+			array(
+				'label'       => __( 'Username or Email Field', 'login-customizer' ),
+				'description' => __( 'Placeholder for Username or Email field on Login/Lost Password forms', 'login-customizer' ),
+				'section'     => 'logincust_field_section',
+				'priority'    => 65,
+				'settings'    => 'login_customizer_options[logincust_uname_email_login]',
+			)
+		);
+
+		$wp_customize->add_setting(
+			'login_customizer_options[logincust_uname_register]',
+			array(
+				'default'           => '',
+				'type'              => 'option',
+				'capability'        => 'edit_theme_options',
+				'sanitize_callback' => 'sanitize_text_field',
+				'transport'         => 'postMessage',
+			)
+		);
+
+		$wp_customize->add_control(
+			'login_customizer_options[logincust_uname_register]',
+			array(
+				'label'       => __( 'Username Field', 'login-customizer' ),
+				'description' => __( 'Placeholder for Username field on Register form', 'login-customizer' ),
+				'section'     => 'logincust_field_section',
+				'priority'    => 75,
+				'settings'    => 'login_customizer_options[logincust_uname_register]',
+			)
+		);
+
+		$wp_customize->add_setting(
+			'login_customizer_options[logincust_email_reg]',
+			array(
+				'default'           => '',
+				'type'              => 'option',
+				'capability'        => 'edit_theme_options',
+				'sanitize_callback' => 'sanitize_text_field',
+				'transport'         => 'postMessage',
+			)
+		);
+
+		$wp_customize->add_control(
+			'login_customizer_options[logincust_email_reg]',
+			array(
+				'label'       => __( 'Email Field', 'login-customizer' ),
+				'description' => __( 'Placeholder for Email field on Register form', 'login-customizer' ),
+				'section'     => 'logincust_field_section',
+				'priority'    => 80,
+				'settings'    => 'login_customizer_options[logincust_email_reg]',
+			)
+		);
+
+		$wp_customize->add_setting(
+			'login_customizer_options[logincust_pass_reg_login]',
+			array(
+				'default'           => '',
+				'type'              => 'option',
+				'capability'        => 'edit_theme_options',
+				'sanitize_callback' => 'sanitize_text_field',
+				'transport'         => 'postMessage',
+			)
+		);
+
+		$wp_customize->add_control(
+			'login_customizer_options[logincust_pass_reg_login]',
+			array(
+				'label'       => __( 'Password Field', 'login-customizer' ),
+				'description' => __( 'Placeholder for Password field on Login/Register/Lost Password forms', 'login-customizer' ),
+				'section'     => 'logincust_field_section',
+				'priority'    => 85,
+				'settings'    => 'login_customizer_options[logincust_pass_reg_login]',
+			)
+		);
+
+		$wp_customize->add_setting(
+			'login_customizer_options[logincust_reg_confirm_pass]',
+			array(
+				'default'           => '',
+				'type'              => 'option',
+				'capability'        => 'edit_theme_options',
+				'sanitize_callback' => 'sanitize_text_field',
+				'transport'         => 'postMessage',
+			)
+		);
+
+		$wp_customize->add_control(
+			'login_customizer_options[logincust_reg_confirm_pass]',
+			array(
+				'label'       => __( 'Confirm Password Field', 'login-customizer' ),
+				'description' => __( 'Placeholder for Confirm Password field on Register form', 'login-customizer' ),
+				'section'     => 'logincust_field_section',
+				'priority'    => 90,
+				'settings'    => 'login_customizer_options[logincust_reg_confirm_pass]',
+			)
+		);
+
+		$wp_customize->add_setting(
+			'login_customizer_options[logincust_hide_placeholder]',
+			array(
+				'default'           => false,
+				'type'              => 'option',
+				'capability'        => 'edit_theme_options',
+				'sanitize_callback' => 'absint',
+				'transport'         => 'postMessage',
+			)
+		);
+
+		$wp_customize->add_control(
+			new Toggle(
+				$wp_customize,
+				'login_customizer_options[logincust_hide_placeholder]',
+				array(
+					'label'       => __( 'Hide Labels:', 'login-customizer' ),
+					'description' => __( 'Enable to hide form labels and display placeholder text only.', 'login-customizer' ),
+					'section'     => 'logincust_field_section',
+					'priority'    => 95,
+					'settings'    => 'login_customizer_options[logincust_hide_placeholder]',
 				)
 			)
 		);

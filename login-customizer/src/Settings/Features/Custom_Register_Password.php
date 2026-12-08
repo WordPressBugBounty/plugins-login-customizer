@@ -10,6 +10,8 @@
 */
 
 namespace LoginCustomizer\Settings\Features;
+
+defined( 'ABSPATH' ) || exit;
 use WP_Error;
 
 class Custom_Register_Password {
@@ -114,10 +116,10 @@ class Custom_Register_Password {
      *
      * @param array $email The new user email notification parameters.
      * @return array The new user email notification parameters.
-	 * 
+	 *
 	 * @since 2.2.0
      */
-    function logincust_new_user_email_notification( $email ) {
+    public function logincust_new_user_email_notification( $email ) {
 
     	$email['message'] .= "\r\n" . __( 'If you have already set your own password, you may disregard this email and use the password you have already set.', 'login-customizer' );
 

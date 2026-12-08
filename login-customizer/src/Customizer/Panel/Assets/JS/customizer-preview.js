@@ -3,6 +3,11 @@
 (function($) {
 	$(document).ready(function () {
 
+		// Bail if wp.customize.preview isn't available (e.g. inside the preview iframe).
+		if ( 'undefined' === typeof wp || ! wp.customize || ! wp.customize.preview ) {
+			return;
+		}
+
 		/*
 		 * Switch to the /login-customizer/ page, where we can live-preview Customizer options.
 		 */
@@ -201,7 +206,7 @@
 			value.bind(function (newval) {
 				$("#customize-preview iframe")
 				.contents()
-				.find("body.login div#login h1 a").prop({'href' : 'url(' + newval.toString() + ')'});
+				.find("body.login div#login h1 a").attr('href', newval ? String(newval) : 'https://wordpress.org/');
 			});
 		});
 
@@ -241,7 +246,8 @@
 				$("#customize-preview iframe")
 						.contents()
 						.find("#login form#loginform")
-						.css({ 'min-height': newval });
+						// "%" has no effect on min-height (parent has auto height), so treat it as % of screen height.
+						.css({ 'min-height': String( newval ).replace( /%$/, 'vh' ) });
 			});
 		});
 
@@ -310,50 +316,65 @@
 			});
 		});
 
-		var navNode = document.querySelector('#nav');
-		wp.customize('login_customizer_options[logincust_field_register_link]', function (value) {
-			value.bind(function (newval) {
-				if (newval === true) {
-					navNode.children(0).css({ 'display': 'none' });
-				} else {
-					navNode.children(0).css({ 'display': 'inline'});
+		/**
+		 * Rebuild the #nav links (Register | Lost your password?) in the preview
+		 * based on the "Disable Register" / "Disable Lost Password" toggles.
+		 * The #nav element lives inside the preview iframe, so it must be looked up there.
+		 */
+		function logincustUpdateNavLinks() {
+			var nav = $("#customize-preview iframe").contents().find("#nav");
+			if ( ! nav.length ) {
+				return;
+			}
+
+			var links = nav.data( 'logincustLinks' );
+			if ( ! links ) {
+				links = nav.find( 'a' ).toArray();
+				nav.data( 'logincustLinks', links );
+			}
+
+			var hideRegister = !! wp.customize('login_customizer_options[logincust_field_register_link]')();
+			var hideLostPass = !! wp.customize('login_customizer_options[logincust_field_lost_password]')();
+
+			var visible = links.filter( function ( link ) {
+				var href = link.getAttribute( 'href' ) || '';
+				// Match on the core classes first so filtered URLs (e.g. WooCommerce) still work.
+				if ( link.classList.contains( 'wp-login-lost-password' ) || href.indexOf( 'lostpassword' ) !== -1 ) {
+					return ! hideLostPass;
 				}
+				if ( link.classList.contains( 'wp-login-register' ) || href.indexOf( 'register' ) !== -1 ) {
+					return ! hideRegister;
+				}
+				return true;
 			});
+
+			nav.empty();
+			visible.forEach( function ( link, i ) {
+				if ( i > 0 ) {
+					nav.append( nav[0].ownerDocument.createTextNode( ' | ' ) );
+				}
+				// Override the saved-state CSS (Custom_Code.php) that hides the link until the page is reloaded.
+				link.style.setProperty( 'display', 'inline', 'important' );
+				nav.append( link );
+			});
+			nav.css( { 'display': visible.length ? '' : 'none' } );
+		}
+
+		wp.customize('login_customizer_options[logincust_field_register_link]', function (value) {
+			value.bind( logincustUpdateNavLinks );
 		});
 
 		wp.customize('login_customizer_options[logincust_privacy_policy_link]', function (value) {
 			value.bind(function (newval) {
-
-				if (newval === false) {
-					$("#customize-preview iframe")
+				$("#customize-preview iframe")
 					.contents()
 					.find(".login .privacy-policy-page-link")
-					.css({ 'display': 'block' });
-				} else{
-					$("#customize-preview iframe")
-					.contents()
-					.find(".login .privacy-policy-page-link")
-					.css({ 'display': 'none' });
-				}
+					.css({ 'display': newval ? 'none' : 'block' });
 			});
 		});
 
 		wp.customize('login_customizer_options[logincust_field_lost_password]', function (value) {
-			value.bind(function (newval) {
-				if (newval === true) {
-					if (navNode.children(0) === undefined) {
-						navNode.children(0).css({ 'display': 'none' });
-					} else {
-						navNode.children(1).css({ 'display': 'none' });
-					}
-				} else {
-					if (navNode.children(1) === undefined) {
-						navNode.children(0).css({ 'display': 'inline' });
-					} else {
-						navNode.children(1).css({ 'display': 'inline' });
-					}
-				}
-			});
+			value.bind( logincustUpdateNavLinks );
 		});
 //-------------------------------------------- Live Preview Fields Section ---------------------------
 
@@ -519,6 +540,9 @@
 					.find("#login form .submit .button")
 						.css({'height': 'auto'});
 				} else if (customSize === 'custom') {
+					// Read the current values; the width/height may have changed while the size was "auto".
+					customWidth = wp.customize('login_customizer_options[logincust_button_width_size]')();
+					customHeight = wp.customize('login_customizer_options[logincust_button_height_size]')();
 					$("#customize-preview iframe")
 					.contents()
 					.find("#login form .submit .button")
@@ -664,7 +688,7 @@
 		});
 		wp.customize('login_customizer_options[logincust_field_back_blog]', function (value) {
 			value.bind(function (newval) {
-				if (newval === true) {
+				if (newval) {
 					$("#customize-preview iframe")
 				.contents()
 				.find(".login #backtoblog")
@@ -746,6 +770,47 @@
 			});
 		});
 
+		// Hide Labels: toggle the body class that the screen-reader-text rule in Custom_Code.php is scoped to.
+		wp.customize('login_customizer_options[logincust_hide_placeholder]', function (value) {
+			value.bind(function (newval) {
+				$("#customize-preview iframe")
+					.contents()
+					.find('body.login')
+					.toggleClass('logincust-hide-labels', !! newval);
+			});
+		});
+
+		// Placeholder Text for login , Register and lost password form fields
+
+		wp.customize('login_customizer_options[logincust_uname_email_login]', function (value) {
+			value.bind(function (newval) {
+				$("#customize-preview iframe").contents().find('#login #user_login').attr('placeholder', newval);
+			});
+		});
+
+		wp.customize('login_customizer_options[logincust_pass_reg_login]', function (value) {
+			value.bind(function (newval) {
+				$("#customize-preview iframe").contents().find('#login #user_pass, #registerform #logincust-reg-pass').attr('placeholder', newval);
+			});
+		});
+
+		wp.customize('login_customizer_options[logincust_uname_register]', function (value) {
+			value.bind(function (newval) {
+				$("#customize-preview iframe").contents().find('#registerform #user_login').attr('placeholder', newval);
+			});
+		});
+
+		wp.customize('login_customizer_options[logincust_email_reg]', function (value) {
+			value.bind(function (newval) {
+				$("#customize-preview iframe").contents().find('#registerform #user_email').attr('placeholder', newval);
+			});
+		});
+
+		wp.customize('login_customizer_options[logincust_reg_confirm_pass]', function (value) {
+			value.bind(function (newval) {
+				$("#customize-preview iframe").contents().find('#registerform #logincust-reg-pass-2').attr('placeholder', newval);
+			});
+		});
 
 	});
 })(jQuery);

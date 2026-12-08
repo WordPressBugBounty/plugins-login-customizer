@@ -2,20 +2,22 @@
 
 /**
  * Plugin deactivation box
- *  
+ *
  * @package 		LoginCustomizer\Includes
  * @author 			WPBrigade
  * @copyright 		Copyright (c) 2021, WPBrigade
  * @link 			https://loginpress.pro/
  * @license			https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
- * 
+ *
  */
 namespace LoginCustomizer\Includes;
 
+defined( 'ABSPATH' ) || exit;
+
 class Disband{
 
-	function __construct() {
-				
+	public function __construct() {
+
 		$deactivate_nonce = wp_create_nonce( 'login-customizer-deactivate-nonce' ); ?>
 
 		<style>
@@ -302,7 +304,7 @@ class Disband{
 							$('.message.error-message').show();
 							return ;
 						}
-						
+
 						$.ajax({
 							url: ajaxurl,
 							type: 'POST',
@@ -342,7 +344,7 @@ class Disband{
 				});
 
 			})( jQuery ); // This invokes the function above and allows us to use '$' in place of 'jQuery' in our code.
-		</script> 
+		</script>
 		<?php
 	}
 }

@@ -6,6 +6,8 @@
  * A stripped-down version of wp-login.php form made to work with Login Customizer.
  */
 
+defined( 'ABSPATH' ) || exit;
+
  /**
   * Redirect to homepage if not loaded inside Customizer.
   */
@@ -16,12 +18,12 @@
 			$url = esc_url( home_url( '/' ) );
 		}
 		wp_safe_redirect( $url );
-
+		exit;
 	}
 ?>
 
 <!DOCTYPE html>
-<html>
+<html <?php language_attributes(); ?>>
 	<head>
 		<?php
 		$login_title = sprintf(
@@ -84,12 +86,13 @@
 			<h1><a href="<?php echo esc_url( $login_header_url ); ?>" title="<?php echo esc_attr( $login_header_title ); ?>" tabindex="-1"><?php echo $login_header_text; ?></a></h1>
 			<form name="loginform" id="loginform">
 				<p>
-					<label for="user_login"><?php _e( 'Username or Email Address', 'login-customizer' ); ?><br />
-					<input type="text" name="log" id="user_login" class="input" value="<?php echo esc_attr( $user_login ); ?>" size="20" autocapitalize="off" /></label>
+					<?php // Label and input are siblings (as in core wp-login.php) so "Hide Labels" only hides the label. ?>
+					<label for="user_login"><?php _e( 'Username or Email Address', 'login-customizer' ); ?></label>
+					<input type="text" name="log" id="user_login" class="input" value="<?php echo esc_attr( $user_login ); ?>" size="20" autocapitalize="off" />
 				</p>
 				<p>
-					<label for="user_pass"><?php _e( 'Password', 'login-customizer' ); ?><br />
-					<input type="password" name="pwd" id="user_pass" class="input" value="" size="20" /></label>
+					<label for="user_pass"><?php _e( 'Password', 'login-customizer' ); ?></label>
+					<input type="password" name="pwd" id="user_pass" class="input" value="" size="20" />
 				</p>
 				<?php do_action( 'login_form' ); ?>
 				<p class="forgetmenot"><label for="rememberme"><input name="rememberme" type="checkbox" id="rememberme" value="forever" /> <?php esc_html_e( 'Remember Me', 'login-customizer' ); ?></label></p>
@@ -100,13 +103,13 @@
 			<p id="nav">
 				<?php
 				if ( get_option( 'users_can_register' ) ) :
-					$registration_url = sprintf( '<a href="%s">%s</a>', esc_url( wp_registration_url() ), __( 'Register', 'login-customizer' ) );
+					$registration_url = sprintf( '<a class="wp-login-register" href="%s">%s</a>', esc_url( wp_registration_url() ), __( 'Register', 'login-customizer' ) );
 					/** This filter is documented in wp-includes/general-template.php */
 					echo apply_filters( 'register', $registration_url );
 					echo esc_html( $login_link_separator );
 					endif;
 				?>
-				<a href="<?php echo esc_url( wp_lostpassword_url() ); ?>"><?php _e( 'Lost your password?', 'login-customizer' ); ?></a>
+				<a class="wp-login-lost-password" href="<?php echo esc_url( wp_lostpassword_url() ); ?>"><?php _e( 'Lost your password?', 'login-customizer' ); ?></a>
 			</p>
 			<p id="backtoblog">
 				<a href="<?php echo esc_url( home_url( '/' ) ); ?>">
@@ -116,9 +119,12 @@
 					?>
 				</a>
 			</p>
+			<?php $logincust_privacy_url = get_privacy_policy_url(); ?>
+			<?php if ( $logincust_privacy_url ) : ?>
 			<div class="privacy-policy-page-link">
-				<a class="privacy-policy-link" href="<?php get_privacy_policy_url()?>"><?php _e( 'Privacy Policy', 'login-customizer' ); ?></a>
+				<a class="privacy-policy-link" href="<?php echo esc_url( $logincust_privacy_url ); ?>"><?php _e( 'Privacy Policy', 'login-customizer' ); ?></a>
 			</div>
+			<?php endif; ?>
 		</div>
 		<?php
 		/**
@@ -178,11 +184,11 @@
 							<?php } ?>
 
 							<?php if ( isset( $_GET['redirect_to'] ) && '' !== $_GET['redirect_to'] ) { ?>
-								<input type="hidden" name="redirect_to" value="<?php echo esc_url_raw( $_GET['redirect_to'] ); ?>" />
+								<input type="hidden" name="redirect_to" value="<?php echo esc_url( esc_url_raw( wp_unslash( $_GET['redirect_to'] ) ) ); ?>" />
 							<?php } ?>
 
 							<?php if ( isset( $_GET['action'] ) && '' !== $_GET['action'] ) { ?>
-								<input type="hidden" name="action" value="<?php echo esc_attr( $_GET['action'] ); ?>" />
+								<input type="hidden" name="action" value="<?php echo esc_attr( sanitize_key( wp_unslash( $_GET['action'] ) ) ); ?>" />
 							<?php } ?>
 
 								<input type="submit" class="button" value="<?php esc_attr_e( 'Change' ); ?>">
@@ -193,6 +199,12 @@
 			<?php } ?>
 		<?php } ?>
 		<?php
+			// Print the Customizer preview settings (normally printed on wp_footer) so wp.customize.preview can connect.
+			global $wp_customize;
+			if ( $wp_customize instanceof WP_Customize_Manager ) {
+				$wp_customize->customize_preview_settings();
+			}
+
 			do_action( 'login_footer' );
 			$options = get_option( 'login_customizer_options' );
 
@@ -200,7 +212,6 @@
 				echo '<script type="text/javascript">' . $options['logincust_other_js'] . '</script>';
 
 			}
-			// wp_footer();
 		?>
 	</body>
 </html>

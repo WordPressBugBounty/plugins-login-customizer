@@ -1,7 +1,7 @@
 <?php
 /**
  * Essential tools for Plugin
- * 
+ *
  * @package 	    LoginCustomizer
  * @author 			WPBrigade
  * @copyright 		Copyright (c) 2021, WPBrigade
@@ -11,11 +11,13 @@
 
 namespace LoginCustomizer;
 
+defined( 'ABSPATH' ) || exit;
+
 /**
  * Constant class.
  *
  * @since  2.2.0
- * @version 2.5.4
+ * @version 2.6.0
  * @access public
  */
 
@@ -26,7 +28,7 @@ class Essentials {
 	 *
 	 * @var string
 	 */
-	public $version = '2.5.4';
+	public $version = '2.6.0';
 
 	/**
 	 * Class Essentials construct
@@ -39,10 +41,10 @@ class Essentials {
 	}
 
 	/**
-	 * Defining Constants 
+	 * Defining Constants
 	 *
 	 * @since  1.0.0
-	 * @version 2.2.0 
+	 * @version 2.2.0
 	 * @access public
 	 * @return void
 	 */
@@ -58,7 +60,7 @@ class Essentials {
 	/**
 	 * Plugin Translation languages
 	 * @version 2.2.0
-	 * 
+	 *
 	 * @return void
 	 */
 	public function load_text_domain() {

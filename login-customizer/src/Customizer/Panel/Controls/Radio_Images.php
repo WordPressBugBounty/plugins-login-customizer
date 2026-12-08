@@ -47,7 +47,7 @@ class Radio_Images extends \WP_Customize_Control {
 			<?php foreach ( $this->choices as $value => $label ) : ?>
 				<input class="image-select" type="radio" value="<?php echo esc_attr( $value ); ?>" name="_customize-radio-<?php echo esc_attr( $this->id ); ?>" id="<?php echo esc_attr( $this->id ); ?><?php echo esc_attr( $value ); ?>" <?php $this->link(); ?> <?php checked( $this->value(), $value ); ?> >
 					<label for="<?php echo esc_attr( $this->id ); ?><?php echo esc_attr( $value ); ?>">
-						<img src="<?php echo esc_attr( $label ); ?>">
+						<img src="<?php echo esc_attr( $label ); ?>" alt="<?php echo esc_attr( $value ); ?>">
 						<span class="image-clickable"></span>
 					</label>
 				</input>

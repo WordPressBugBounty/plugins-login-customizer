@@ -1,18 +1,20 @@
 <?php
 /**
  * Handling all the Notification calls in Login Customizer.
- * 
+ *
  * @package 	    LoginCustomizer
  * @author 			WPBrigade
  * @copyright 		Copyright (c) 2021, WPBrigade
  * @link 			https://loginpress.pro/
  * @license			https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
  * @since 2.1.2
- * 
+ *
  */
 
 
 namespace LoginCustomizer\Includes;
+
+defined( 'ABSPATH' ) || exit;
 
   class Notification {
 
@@ -47,14 +49,16 @@ namespace LoginCustomizer\Includes;
 
   		$activation_time 	= get_site_option( 'logincustomizer_active_time' );
 		$review_dismissal	= get_site_option( 'logincustomizer_review_dismiss' );
-		  
-  		if ( 'yes' == $review_dismissal ) return;
-		  
+
+  		if ( 'yes' == $review_dismissal ) {
+			return;
+		}
+
 		if ( ! $activation_time ) :
 
 			$activation_time = time();
 			add_site_option( 'logincustomizer_active_time', $activation_time );
-			  
+
   		endif;
 
 		  // 604800 = 7 Days in seconds.
@@ -62,7 +66,7 @@ namespace LoginCustomizer\Includes;
 
 			wp_enqueue_style( 'logincustomizer_notification', LOGINCUST_FREE_RESOURCES . '/css/style-review.css', array(), LOGINCUST_FREE_VERSION );
 			add_action( 'admin_notices' , array( $this, 'logincustomizer_review_notice_message' ) );
-			  
+
   		endif;
 
   	}
@@ -92,14 +96,14 @@ namespace LoginCustomizer\Includes;
   	 *
   	 * @since 2.1.2
   	 */
-  	function logincustomizer_review_pending() {
+  	public function logincustomizer_review_pending() {
 
   		if ( ! is_admin() ||
   			! current_user_can( 'manage_options' ) ||
   			! isset( $_GET['_wpnonce'] ) ||
   			! wp_verify_nonce( sanitize_key( wp_unslash( $_GET['_wpnonce'] ) ), 'logincustomizer-review-nonce' ) ||
   			! isset( $_GET['logincustomizer_review_later'] ) ) :
-			  
+
   			return;
   		endif;
 

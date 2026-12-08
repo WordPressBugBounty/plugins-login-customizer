@@ -16,6 +16,8 @@
  * @return void
  */
 
+defined( 'ABSPATH' ) || exit;
+
 spl_autoload_register( function( $class ) {
 
 	$namespace = 'LoginCustomizer\\';
@@ -35,6 +37,6 @@ spl_autoload_register( function( $class ) {
 
 	// If the file exists for the class name, load it.
 	if ( file_exists( $file ) ) {
-		include( $file );
+		include_once $file;
 	}
 } );

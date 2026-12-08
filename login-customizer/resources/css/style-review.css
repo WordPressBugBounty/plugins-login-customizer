@@ -96,6 +96,8 @@
 }
 .black_friday_notic .logincustomizer-alert-text {
   padding: 16px 10px 16px 80px;
+  display: flex;
+  align-items: center;
 }
 .black_friday{
   background: #000 !important;
@@ -103,10 +105,6 @@
 }
 .black_friday:after{
   display: none;
-}
-.black_friday_notic .logincustomizer-alert-text {
-  display: flex;
-  align-items: center;
 }
 .black_friday_notic .logincustomizer-alert-button-section {
   width: 450px;
@@ -258,8 +256,6 @@ font-weight: bold;
   .logincustomizer-alert-button-section{
     width: auto;
     text-align: left;
-  }
-  .logincustomizer-alert-button-section{
     position: absolute;
     bottom: 20px;
     left: 33px;

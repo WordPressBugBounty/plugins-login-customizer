@@ -1,7 +1,7 @@
 <?php
 /**
  * Customizer controls for Other Section
- * 
+ *
  * @package 	    LoginCustomizer
  * @author 			WPBrigade
  * @copyright 		Copyright (c) 2021, WPBrigade
@@ -13,18 +13,20 @@
  */
 namespace LoginCustomizer\Customizer\Panel\Sections;
 
+defined( 'ABSPATH' ) || exit;
+
 use LoginCustomizer\Customizer\Panel\Controls\Toggle;
 use LoginCustomizer\Customizer\Panel\Controls\Range_slider;
 
 /**
  * Others Section in customizer
- * 
+ *
  * @version 2.2.0
  */
 class Other{
-	
-	function __construct( $wp_customize ) {
-		
+
+	public function __construct( $wp_customize ) {
+
 		$wp_customize->add_section(
 			'logincust_other_section',
 			array(
@@ -33,9 +35,9 @@ class Other{
 				'panel'  => 'logincust_panel',
 			)
 		);
-		
+
 		if ( get_option( 'users_can_register' ) ) {
-		
+
 			$wp_customize->add_setting(
 				'login_customizer_options[logincust_field_register_link]',
 				array(
@@ -46,7 +48,7 @@ class Other{
 					'transport' => 'postMessage',
 				)
 			);
-		
+
 			$wp_customize->add_control(
 				new Toggle(
 					$wp_customize,
@@ -59,9 +61,9 @@ class Other{
 					)
 				)
 			);
-		
+
 		}
-		
+
 		$wp_customize->add_setting(
 			'login_customizer_options[logincust_field_lost_password]',
 			array(
@@ -72,7 +74,7 @@ class Other{
 				'transport' => 'postMessage',
 			)
 		);
-		
+
 		$wp_customize->add_control(
 			new Toggle(
 				$wp_customize,
@@ -95,7 +97,7 @@ class Other{
 				'transport' => 'postMessage',
 			)
 		);
-		
+
 		$wp_customize->add_control(
 			new Toggle(
 				$wp_customize,
@@ -118,7 +120,7 @@ class Other{
 				'transport' => 'postMessage',
 			)
 		);
-		
+
 		$wp_customize->add_control(
 			new Toggle(
 				$wp_customize,
@@ -131,7 +133,7 @@ class Other{
 				)
 			)
 		);
-		
+
 		$wp_customize->add_setting(
 			'login_customizer_options[logincust_other_font_size]',
 			array(
@@ -142,7 +144,7 @@ class Other{
 				'transport' => 'postMessage',
 			)
 		);
-		
+
 		$wp_customize->add_control(
 			new Range_Slider(
 				$wp_customize,
@@ -163,7 +165,7 @@ class Other{
 				)
 			)
 		);
-		
+
 		$wp_customize->add_setting(
 			'login_customizer_options[logincust_other_color]',
 			array(
@@ -174,7 +176,7 @@ class Other{
 				'transport' => 'postMessage',
 			)
 		);
-		
+
 		$wp_customize->add_control(
 			new \WP_Customize_Color_Control(
 				$wp_customize,
@@ -187,7 +189,7 @@ class Other{
 				)
 			)
 		);
-		
+
 		$wp_customize->add_setting(
 			'login_customizer_options[logincust_other_color_hover]',
 			array(
@@ -198,7 +200,7 @@ class Other{
 				'transport' => 'postMessage',
 			)
 		);
-		
+
 		$wp_customize->add_control(
 			new \WP_Customize_Color_Control(
 				$wp_customize,

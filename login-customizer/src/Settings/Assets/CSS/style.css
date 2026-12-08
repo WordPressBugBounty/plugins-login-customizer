@@ -20,6 +20,7 @@
 	max-width: 40px;
  }
 .log-file-sniper{
+	padding: 5px;
 	display: none;
 }
 .log-file-sniper img{
@@ -108,7 +109,6 @@
 }
 .wpbrigade-heading {
   font-size: 16px;
-  margin-bottom: 20px;
   font-weight: 400;
   margin: 0;
   padding: 9px 0 4px;
@@ -223,7 +223,8 @@ html[dir="rtl"] .logincust-premium{
     padding: 10px 30px !important;
     height: auto !important;
     line-height: 1.7em !important;
-    border: 2px solid;
+    border-width: 2px;
+    border-style: solid;
     text-shadow: none !important;
     transition: all 300ms ease 0ms;
 }
@@ -273,7 +274,6 @@ html[dir="rtl"] .logincust-premium{
 .import_setting .wrong-import{
   padding: 5px;
   color: #ff0000;
-  /*display: none;*/
 }
 /*************config-page*******/
 
@@ -290,10 +290,6 @@ html[dir="rtl"] .logincust-premium{
   color: #fff !important;
   text-decoration: none !important;
   text-shadow: 0 -1px 1px #006799, 1px 0 1px #006799, 0 1px 1px #006799, -1px 0 1px #006799;
-}
-.log-file-sniper{
-  padding: 5px;
-  display: none;
 }
 .log-file-text {
   padding: 5px;
@@ -313,10 +309,6 @@ html[dir="rtl"] .logincust-premium{
 .recapthca-promo-img{
   display: none;
 }
-/*.recapthca-promo-img img{
-  margin-left: -9px;
-  width: 353%;
-}*/
 .recapthca-promo{
   position: relative;
 }
@@ -350,75 +342,8 @@ html[dir="rtl"] .logincust-premium{
 
 /*---- Logincust-Settings-Checkbox ----*/
 
-/* .checkbox.logincust-check-hidden{
-  display: none;
-}
-.logincust-check-hidden + .logincust-checkbox{
-  display: inline-block;
-  outline: 0;
-  width: 32px;
-  height: 18px;
-  position: relative;
-  cursor: pointer;
-  -webkit-user-select: none;
-  -moz-user-select: none;
-  -ms-user-select: none;
-  user-select: none;
-  vertical-align: middle;
-  border-radius: 2em;
-  padding: 2px;
-  -webkit-transition: all .4s ease;
-  transition: all .4s ease;
-  border: 2px solid #555d66;
-  background: #fff;
-  margin-right: 5px;
-  margin-top: -4px;
-}
-html[dir="rtl"] .logincust-check-hidden + .logincust-checkbox{
-  margin-right: 0;
-  margin-left: 5px;
-}
-input[type=checkbox].logincust-check-hidden + .logincust-checkbox:after {
-    position: relative;
-    display: block;
-    content: "";
-    width: 10px;
-    height: 10px;
-    box-sizing: border-box;
-    border:2px solid #555d66;
-    border-radius: 2em;
-    background: #fbfbfb;
-    -webkit-transition: left 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), padding 0.3s ease, margin 0.3s ease;
-    transition: left 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), padding 0.3s ease, margin 0.3s ease;
-    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.1), 0 4px 0 rgba(0, 0, 0, 0.08);
-    left: 0;
-} */
-/* input[type=checkbox].logincust-check-hidden + .logincust-checkbox:active:after{
-  border-width: 5px;
-} */
-/* input[type=checkbox].logincust-check-hidden:checked + .logincust-checkbox:after {
-    left: 14px;
-    background: #33b3db;
-    border-color: #fff;
-}
-html[dir="rtl"] input[type=checkbox].logincust-check-hidden:checked + .logincust-checkbox:after {
-  left: -14px;
-}
-html[dir="rtl"] .login form .input, .login input[type="text"]{
-  margin-right: 0;
-}
-input[type=checkbox].logincust-check-hidden:checked + .logincust-checkbox {
-    background: #33b3db;
-    border-color: #33b3db;
-}
-input[type=checkbox].logincust-check-hidden:checked + .logincust-checkbox:active:after{
-  background: #fff;
-} */
 /*---- !Logincust-Settings-Checkbox ----*/
 
-@media screen and (max-width: 1170px) {
-
-}
 @media screen and (max-width: 950px) {
 
   h1 .nav-tab, h2 .nav-tab, h3 .nav-tab{

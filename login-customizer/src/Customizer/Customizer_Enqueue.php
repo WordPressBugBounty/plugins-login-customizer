@@ -14,6 +14,8 @@
 
 namespace LoginCustomizer\Customizer;
 
+defined( 'ABSPATH' ) || exit;
+
 /**
  * Class to enqueue CSS and JS for Pro-templates.
  *
@@ -26,12 +28,12 @@ class Customizer_Enqueue {
 	/**
 	 * Enqueue script to Customizer
 	 */
-	function logincust_customizer_script() {
-			add_action( 'customize_controls_print_scripts',array( $this, 'Enqueue_js_script' ) );
-	
+	public function logincust_customizer_script() {
+			add_action( 'customize_controls_print_scripts',array( $this, 'enqueue_js_script' ) );
+
 	}
 
-	public function Enqueue_js_script(){
+	public function enqueue_js_script(){
 
 			// Enqueue script to Customizer
 			wp_enqueue_script( 'logincust_controls_free_js', LOGINCUST_FREE_URL . '/Templates/js/customizer.js', array( 'jquery' ), null, true );

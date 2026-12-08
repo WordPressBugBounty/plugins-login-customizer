@@ -10,15 +10,45 @@
 */
 
 namespace LoginCustomizer\Customizer\Panel;
+
+defined( 'ABSPATH' ) || exit;
  
  class Custom_Code {
 
-	function __construct() {
+	public function __construct() {
 		add_action( 'login_enqueue_scripts', array( $this, 'logincust_render_styles' ) );
 		add_action( 'login_footer', 		 array( $this, 'logincust_render_script' ) );
+		add_filter( 'login_body_class', array( $this, 'logincust_body_class' ) );
 	}
 
-	function logincust_render_styles() {
+	/**
+	 * Whether the "Hide Labels" option is enabled.
+	 *
+	 * @since 2.6.0
+	 *
+	 * @param array|false $options Plugin options.
+	 * @return bool
+	 */
+	public static function hide_labels_enabled( $options ) {
+		return is_array( $options ) && ! empty( $options['logincust_hide_placeholder'] ) && 1 === (int) $options['logincust_hide_placeholder'];
+	}
+
+	/**
+	 * Add a body class when "Hide Labels" is enabled.
+	 *
+	 * @since 2.6.0
+	 *
+	 * @param array $classes Login page body classes.
+	 * @return array
+	 */
+	public function logincust_body_class( $classes ) {
+		if ( self::hide_labels_enabled( get_option( 'login_customizer_options' ) ) ) {
+			$classes[] = 'logincust-hide-labels';
+		}
+		return $classes;
+	}
+
+	public function logincust_render_styles() {
 		// Enqueue stylesheet for login styles
 		wp_enqueue_style( 'logincust_styles', LOGINCUST_FREE_URL . 'Customizer/Panel/Assets/CSS/customizer.css' );
 
@@ -87,7 +117,8 @@ namespace LoginCustomizer\Customizer\Panel;
 			$custom_css .= 'background-color: ' . $options['logincust_form_bg_color'] . ';';
 		}
 		if ( ! empty( $options['logincust_form_height'] ) ) {
-			$custom_css .= 'min-height: ' . $options['logincust_form_height'] . ';';
+			// A percentage min-height has no effect (the form's parent has auto height), so "%" means % of the screen height.
+			$custom_css .= 'min-height: ' . preg_replace( '/%$/', 'vh', $options['logincust_form_height'] ) . ';';
 		}
 		if ( ! empty( $options['logincust_form_padding'] ) ) {
 			$custom_css .= 'padding: ' . $options['logincust_form_padding'] . ';';
@@ -107,7 +138,7 @@ namespace LoginCustomizer\Customizer\Panel;
 			$custom_css .= '}';
 		}
 
-		// Rememer Me Link CSS
+		// Remember Me Link CSS
 		if ( ! empty( $options['logincust_field_remember_me'] ) && $options['logincust_field_remember_me'] === 1 ) {
 			$custom_css .= '#login form .forgetmenot {';
 				$custom_css .= 'display: none;';
@@ -134,7 +165,8 @@ namespace LoginCustomizer\Customizer\Panel;
 
 		// Lost Password Link CSS
 		if ( ! empty( $options['logincust_field_lost_password'] ) && $options['logincust_field_lost_password'] === 1 ) {
-			$custom_css .= '#login #nav a:last-child {';
+			// Target the lost password link itself; ":last-child" hid "Register" on the Lost Password screen.
+			$custom_css .= '#login #nav a.wp-login-lost-password, #login #nav a[href*="action=lostpassword"] {';
 				$custom_css .= 'display: none;';
 			$custom_css .= '}';
 		}
@@ -238,6 +270,15 @@ namespace LoginCustomizer\Customizer\Panel;
 		}
 		$custom_css .= '}';
 
+		// Hide Login, Registration and Lost Password Forms Labels.
+		// Uses the screen-reader-text pattern so labels stay available to assistive technology.
+		// The rule is scoped to a body class (see logincust_body_class()) so the Customizer preview can toggle it live.
+		if ( self::hide_labels_enabled( $options ) || is_customize_preview() ) {
+			$custom_css .= 'body.logincust-hide-labels #login form#loginform label[for="user_login"], body.logincust-hide-labels #login form#loginform label[for="user_pass"], body.logincust-hide-labels #login form#registerform label, body.logincust-hide-labels #login form#lostpasswordform label {';
+			$custom_css .= 'border: 0; clip: rect(1px, 1px, 1px, 1px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0; position: absolute !important; width: 1px; word-wrap: normal !important; white-space: nowrap;';
+			$custom_css .= '}';
+		}
+
 		// Other Styling
 		if ( ! empty( $options['logincust_field_back_blog'] ) && $options['logincust_field_back_blog'] === 1 ) {
 			$custom_css .= '#login #backtoblog {';
@@ -272,7 +313,7 @@ namespace LoginCustomizer\Customizer\Panel;
 
 // Hook stylesheet to login page
 
-	function logincust_render_script() {
+	public function logincust_render_script() {
 		// Get plugin options array
 		$options = get_option( 'login_customizer_options' );
 		if ( ! empty( $options['logincust_other_js'] ) ) {

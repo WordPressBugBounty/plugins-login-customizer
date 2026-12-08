@@ -1,5 +1,34 @@
 (function($) {
 	'use strict';
+
+	/**
+	 * Trigger the download of the log file content.
+	 *
+	 * @param {string} response The log file content.
+	 */
+	function downloadLogFile(response) {
+		if (window.navigator.msSaveOrOpenBlob) { // If msSaveOrOpenBlob() is supported, then so is msSaveBlob().
+			const blobObject = new Blob([response]);
+			window.navigator.msSaveBlob( blobObject, 'login-customizer-log.txt' );
+		} else {
+			$("<a />", {
+				"download": "login-customizer-log.txt",
+				"href": "data:text/plain;charset=utf-8," +
+				encodeURIComponent(response),
+			}).appendTo("body")
+			.click(function() {
+				$(this).remove()
+			})[0].click()
+		}
+	}
+
+	/**
+	 * Hide the "Log File Downloaded" message.
+	 */
+	function hideLogFileText() {
+		$(".log-file-text").fadeOut()
+	}
+
 	  $( function() {
 
 		$('.logincust-log-file').on('click', function(event) {
@@ -22,22 +51,8 @@
 					$(".log-file-sniper").hide();
 					$(".log-file-text").show();
 
-					if (!window.navigator.msSaveOrOpenBlob) { // If msSaveOrOpenBlob() is supported, then so is msSaveBlob().
-						$("<a />", {
-							"download": "login-customizer-log.txt",
-							"href": "data:text/plain;charset=utf-8," +
-							encodeURIComponent(response),
-						}).appendTo("body")
-						.click(function() {
-							$(this).remove()
-						})[0].click()
-					} else {
-						var blobObject = new Blob([response]);
-						window.navigator.msSaveBlob( blobObject, 'login-customizer-log.txt' );
-					}
-					setTimeout(function() {
-						$(".log-file-text").fadeOut()
-					}, 3000 );
+					downloadLogFile(response);
+					setTimeout(hideLogFileText, 3000 );
 				}
 			});
 		});

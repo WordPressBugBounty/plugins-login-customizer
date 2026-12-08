@@ -32,6 +32,7 @@
 }
 
 input[type=checkbox]:checked.o2-toggle-checkbox + button {
+	background-color: #0085ba;
 	-webkit-transition: background-color 0.25s;
 	transition: background-color 0.25s;
 }
@@ -40,8 +41,4 @@ input[type=checkbox]:checked.o2-toggle-checkbox + button > .handle {
 	left: 1.6875rem;
 	-webkit-transition: left 0.25s;
 	transition: left 0.25s;
-}
-
-input[type=checkbox]:checked.o2-toggle-checkbox + button {
-	background-color: #0085ba;
 }

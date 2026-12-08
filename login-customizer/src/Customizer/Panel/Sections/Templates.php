@@ -1,7 +1,7 @@
 <?php
 /**
  * Customizer controls for Background Section
- * 
+ *
  * @package 	    LoginCustomizer
  * @author 			WPBrigade
  * @copyright 		Copyright (c) 2021, WPBrigade
@@ -18,8 +18,8 @@ use LoginCustomizer\Customizer\Panel\Sanitizers;
 include_once ABSPATH . 'wp-includes/class-wp-customize-control.php';
 
 class Templates extends Sanitizers{
-	
-	function __construct( $wp_customize ) {
+
+	public function __construct( $wp_customize ) {
 
 		$free_templates = array(
 			'original'	=> LOGINCUST_FREE_URL . 'Customizer/Templates/Light/assets/original.png',
@@ -47,18 +47,16 @@ class Templates extends Sanitizers{
 				'sanitize_callback' => function( $input, $setting ) {
 					// global wp_customize
 					global $wp_customize;
-					
+
 					// Get control ID
 					$control = $wp_customize->get_control( $setting->id );
-			
-					// Check if option exists in choice array
-					if ( array_key_exists( $input, $control->choices ) ) {
-						// If it does, return the value
+
+					// Check if option exists in choice array (guard null for PHP 8.5+).
+					if ( is_string( $input ) && array_key_exists( $input, $control->choices ) ) {
 						return $input;
-					} else {
-						// Else, return default value
-						return $setting->default;
 					}
+
+					return $setting->default;
 				},
 			)
 		);
@@ -79,20 +77,18 @@ class Templates extends Sanitizers{
 		);
 	}
 
-	static function radio_option( $input, $setting ) {
+	public static function radio_option( $input, $setting ) {
 		// global wp_customize
 		global $wp_customize;
-	
+
 		// Get control ID
 		$control = $wp_customize->get_control( $setting->id );
 
-		// Check if option exists in choice array
-		if ( array_key_exists( $input, $control->choices ) ) {
-			// If it does, return the value
+		// Check if option exists in choice array (guard null for PHP 8.5+).
+		if ( is_string( $input ) && array_key_exists( $input, $control->choices ) ) {
 			return $input;
-		} else {
-			// Else, return default value
-			return $setting->default;
 		}
+
+		return $setting->default;
 	}
 }

@@ -1,7 +1,7 @@
 <?php
 /**
  * Customizer controls for Logo Section
- * 
+ *
  * @package 	    LoginCustomizer
  * @author 			WPBrigade
  * @copyright 		Copyright (c) 2021, WPBrigade
@@ -13,17 +13,19 @@
  */
 namespace LoginCustomizer\Customizer\Panel\Sections;
 
+defined( 'ABSPATH' ) || exit;
+
 use LoginCustomizer\Customizer\Panel\Controls\Toggle;
 use LoginCustomizer\Customizer\Panel\Controls\Range_Slider;
 
 /**
  * Logo Section in customizer
- * 
+ *
  * @version 2.2.0
  */
 class Logo{
-	
-	function __construct( $wp_customize ) {
+
+	public function __construct( $wp_customize ) {
 
 		$wp_customize->add_section(
 			'logincust_logo_section',
@@ -33,7 +35,7 @@ class Logo{
 				'panel'  => 'logincust_panel',
 			)
 		);
-		
+
 		$wp_customize->add_setting(
 			'login_customizer_options[logincust_logo_show]',
 			array(
@@ -44,7 +46,7 @@ class Logo{
 				'transport' => 'postMessage',
 			)
 		);
-		
+
 		$wp_customize->add_control(
 			new Toggle(
 				$wp_customize,
@@ -57,7 +59,7 @@ class Logo{
 				)
 			)
 		);
-		
+
 		$wp_customize->add_setting(
 			'login_customizer_options[logincust_logo]',
 			array(
@@ -67,7 +69,7 @@ class Logo{
 				'transport' => 'postMessage',
 			)
 		);
-		
+
 		$wp_customize->add_control(
 			new \WP_Customize_Image_Control(
 				$wp_customize,
@@ -80,7 +82,7 @@ class Logo{
 				)
 			)
 		);
-		
+
 		$wp_customize->add_setting(
 			'login_customizer_options[logincust_logo_width]',
 			array(
@@ -91,7 +93,7 @@ class Logo{
 				'transport' => 'postMessage',
 			)
 		);
-		
+
 		$wp_customize->add_control(
 			new Range_Slider(
 				$wp_customize,
@@ -112,7 +114,7 @@ class Logo{
 				)
 			)
 		);
-		
+
 		$wp_customize->add_setting(
 			'login_customizer_options[logincust_logo_height]',
 			array(
@@ -123,7 +125,7 @@ class Logo{
 				'transport' => 'postMessage',
 			)
 		);
-		
+
 		$wp_customize->add_control(
 			new Range_Slider(
 				$wp_customize,
@@ -144,7 +146,7 @@ class Logo{
 				)
 			)
 		);
-		
+
 		$wp_customize->add_setting(
 			'login_customizer_options[logincust_logo_padding]',
 			array(
@@ -155,7 +157,7 @@ class Logo{
 				'transport' => 'postMessage',
 			)
 		);
-		
+
 		$wp_customize->add_control(
 			new Range_Slider(
 				$wp_customize,
@@ -176,7 +178,7 @@ class Logo{
 				)
 			)
 		);
-		
+
 		$wp_customize->add_setting(
 			'login_customizer_options[logincust_logo_link]',
 			array(
@@ -186,7 +188,7 @@ class Logo{
 				'sanitize_callback' => 'esc_url_raw',
 			)
 		);
-		
+
 		$wp_customize->add_control(
 			'login_customizer_options[logincust_logo_link]',
 			array(

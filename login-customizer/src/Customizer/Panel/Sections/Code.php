@@ -13,16 +13,18 @@
  */
 namespace LoginCustomizer\Customizer\Panel\Sections;
 
+defined( 'ABSPATH' ) || exit;
+
 /**
  * Custom CSS/JS Section in customizer
- * 
+ *
  * @version 2.2.0
  */
 class Code{
 
 	public function __construct( $wp_customize ) {
-		
-				
+
+
 		$wp_customize->add_section(
 			'logincust_code_section',
 			array(

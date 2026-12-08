@@ -3,6 +3,8 @@
  * Automatically create a login page for the Customizer to use.
  */
 
+defined( 'ABSPATH' ) || exit;
+
 use LoginCustomizer\Essentials;
 new Essentials;
 
@@ -48,7 +50,7 @@ class LoginCustomizerSetup {
 
 	/**
 	 * Retrive page ID from DB for login-customizer page.
-	 * 
+	 *
 	 * @since 2.1.6
 	 */
 	public static function page_id(){
@@ -57,9 +59,7 @@ class LoginCustomizerSetup {
 		global $wpdb;
 
 		// Get page ID of page with Login Customizer template
-		$page_id = $wpdb->get_var( "SELECT ID FROM $wpdb->posts WHERE post_type='page' AND post_name = 'login-customizer' LIMIT 1;" );
-
-		return $page_id;
+		return $wpdb->get_var( "SELECT ID FROM $wpdb->posts WHERE post_type='page' AND post_name = 'login-customizer' LIMIT 1;" );
 	}
 
 	/**
@@ -127,11 +127,42 @@ class LoginCustomizerSetup {
 		// Update plugin option with page ID and plugin version
 		if ( get_option( 'login_customizer_settings' ) !== false ) {
 			$options = get_option( 'login_customizer_settings', array() );
+
+			// Run one-time migrations for sites updating from an older version.
+			$previous_version = isset( $options['version'] ) ? $options['version'] : '0';
+			if ( version_compare( $previous_version, '2.6.0', '<' ) ) {
+				$this->migrate_form_height();
+			}
+
 			$options['page'] = $page_id;
 			$options['version'] = LOGINCUST_FREE_VERSION;
 			update_option( 'login_customizer_settings', $options );
 		}
 
+	}
+
+	/**
+	 * Clear Form Height values saved in "%" before 2.6.0.
+	 *
+	 * Before 2.6.0 a "%" Form Height was output as a percentage min-height, which
+	 * had no visible effect. Since 2.6.0 "%" means % of the screen height (vh),
+	 * so clearing the old value keeps the login page looking the same after update.
+	 *
+	 * @since 2.6.0
+	 * @return void
+	 */
+	public function migrate_form_height() {
+
+		$options = get_option( 'login_customizer_options' );
+
+		if ( ! is_array( $options ) || empty( $options['logincust_form_height'] ) ) {
+			return;
+		}
+
+		if ( '%' === substr( trim( (string) $options['logincust_form_height'] ), -1 ) ) {
+			unset( $options['logincust_form_height'] );
+			update_option( 'login_customizer_options', $options );
+		}
 	}
 
 }

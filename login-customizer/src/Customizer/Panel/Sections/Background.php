@@ -1,7 +1,7 @@
 <?php
 /**
  * Customizer controls for Background Section
- * 
+ *
  * @package 	    LoginCustomizer
  * @author 			WPBrigade
  * @copyright 		Copyright (c) 2021, WPBrigade
@@ -19,13 +19,13 @@ include_once ABSPATH . 'wp-includes/customize/class-wp-customize-background-posi
 
 /**
  * Backgruond Section in customizer
- * 
+ *
  * @version 2.2.0
  */
 class Background{
 
-	function __construct( $wp_customize ) {
-		
+	public function __construct( $wp_customize ) {
+
 		$wp_customize->add_section(
 			'logincust_background_section',
 			array(
@@ -34,7 +34,7 @@ class Background{
 				'panel'  => 'logincust_panel',
 			)
 		);
-		
+
 		$wp_customize->add_setting(
 			'login_customizer_options[logincust_bg_color]',
 			array(
@@ -45,7 +45,7 @@ class Background{
 				'transport' => 'postMessage',
 			)
 		);
-		
+
 		$wp_customize->add_control( new \WP_Customize_Color_Control( $wp_customize, 'login_customizer_options[logincust_bg_color]', array(
 					'label' => __( 'Background Color', 'login-customizer' ),
 					'section' => 'logincust_background_section',
@@ -54,7 +54,7 @@ class Background{
 				)
 			)
 		);
-		
+
 		$wp_customize->add_setting(
 			'login_customizer_options[logincust_bg_image]',
 			array(
@@ -64,7 +64,7 @@ class Background{
 				'transport' => 'postMessage',
 			)
 		);
-		
+
 		$wp_customize->add_control(
 			new \WP_Customize_Image_Control(
 				$wp_customize,
@@ -77,7 +77,7 @@ class Background{
 				)
 			)
 		);
-		
+
 		$wp_customize->add_setting(
 			'login_customizer_options[logincust_bg_image_size]',
 			array(
@@ -104,7 +104,7 @@ class Background{
 				'settings' => 'login_customizer_options[logincust_bg_image_size]',
 			)
 		);
-		
+
 		$wp_customize->add_setting(
 			'login_customizer_options[logincust_bg_size]',
 			array(
@@ -114,7 +114,7 @@ class Background{
 				'transport' => 'postMessage',
 			)
 		);
-		
+
 		$wp_customize->add_control(
 			'login_customizer_options[logincust_bg_size]',
 			array(
@@ -124,7 +124,7 @@ class Background{
 				'settings' => 'login_customizer_options[logincust_bg_size]',
 			)
 		);
-		
+
 		$wp_customize->add_setting(
 			'login_customizer_options[logincust_bg_image_repeat]',
 			array(
@@ -162,8 +162,8 @@ class Background{
 				'transport' => 'postMessage',
 			)
 		);
-		
-		
+
+
 		$wp_customize->add_setting(
 			'login_customizer_options[logincust_bg_image_position_y]',
 			array(
@@ -174,7 +174,7 @@ class Background{
 				'transport' => 'postMessage',
 			)
 		);
-		
+
 		$wp_customize->add_control(
 			new \WP_Customize_Background_Position_Control(
 				$wp_customize,

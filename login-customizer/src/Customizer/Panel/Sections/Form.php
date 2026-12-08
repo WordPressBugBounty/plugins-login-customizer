@@ -1,7 +1,7 @@
 <?php
 /**
  * Customizer controls for Form Section
- * 
+ *
  * @package 	    LoginCustomizer
  * @author 			WPBrigade
  * @copyright 		Copyright (c) 2021, WPBrigade
@@ -13,19 +13,21 @@
  */
 namespace LoginCustomizer\Customizer\Panel\Sections;
 
+defined( 'ABSPATH' ) || exit;
+
 use LoginCustomizer\Customizer\Panel\Controls\Alpha;
 use LoginCustomizer\Customizer\Panel\Controls\Padding;
 use LoginCustomizer\Customizer\Panel\Controls\Range_Slider;
 
 /**
  * Form Section in customizer
- * 
+ *
  * @version 2.2.0
  */
 class Form{
 
-	function __construct( $wp_customize ) {
-				
+	public function __construct( $wp_customize ) {
+
 		$wp_customize->add_section(
 			'logincust_form_section',
 			array(

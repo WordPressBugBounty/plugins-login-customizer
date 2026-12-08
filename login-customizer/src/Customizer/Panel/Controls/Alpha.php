@@ -27,7 +27,7 @@ include_once ABSPATH . 'wp-includes/class-wp-customize-control.php';
 /**
  * Alpha Color Control Class for Customizer
  * @author Hardeep Asrani
- * @version 2.2.0 
+ * @version 2.2.0
  */
 
 class Alpha extends \WP_Customize_Control {

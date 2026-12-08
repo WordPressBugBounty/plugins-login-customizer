@@ -2,10 +2,12 @@
 /**
  * Include Login Customizer Setup class.
  */
+defined( 'ABSPATH' ) || exit;
+
 use LoginCustomizer\Essentials;
 new Essentials;
 
-include( plugin_dir_path( __FILE__ ) . '/Initial_Setup.php' );
+include_once plugin_dir_path( __FILE__ ) . '/Initial_Setup.php';
 
 /**
  * Setup login page for new and updated instances.
@@ -14,14 +16,11 @@ if ( get_option( 'login_customizer_settings' ) ) {
 
 	$db_version = get_option( 'login_customizer_settings', array() );
 	$db_version = $db_version['version'];
-	
-	if ( isset( $db_version ) ) {	
 
-		// Compare version of plugin with previously saved version
-		if ( version_compare( $db_version, LOGINCUST_FREE_VERSION, '<' ) || ! LoginCustomizerSetup::page_id() ) {
-			// Setup login page
-			return LoginCustomizerSetup::get_instance();
-		}
+	// Compare version of plugin with previously saved version
+	if ( isset( $db_version ) && ( version_compare( $db_version, LOGINCUST_FREE_VERSION, '<' ) || ! LoginCustomizerSetup::page_id() ) ) {
+		// Setup login page
+		return LoginCustomizerSetup::get_instance();
 	}
 } else {
 	// Array of old options

@@ -4,6 +4,8 @@
  */
 // ------------------------------------- Helping Classes --------------------------------------
 
+defined( 'ABSPATH' ) || exit;
+
 use LoginCustomizer\Essentials;
 use LoginCustomizer\Customizer\Panel\Sanitizers;
 use LoginCustomizer\Customizer\Panel\Custom_Code;
@@ -39,28 +41,24 @@ function logincust_customize_register( $wp_customize ) {
 		// Get control ID
 		$control = $wp_customize->get_control( $setting->id );
 
-		// Check if option exists in choice array
-		if ( array_key_exists( $input, $control->choices ) ) {
-			// If it does, return the value
+		// Check if option exists in choice array (guard null for PHP 8.5+).
+		if ( is_string( $input ) && array_key_exists( $input, $control->choices ) ) {
 			return $input;
-		} else {
-			// Else, return default value
-			return $setting->default;
 		}
+
+		return $setting->default;
 	}
 
 	/**
 	 * Sanitizer for Background Position Control
 	 */
 	function logincust_sanitize_position( $input, $setting ) {
-		// Check if value is one of the positions
-		if ( in_array( $input, array(  'top', 'bottom', 'left', 'right', 'center' ), true ) ) {
-			// If it does, return the value
+		// Check if value is one of the positions (guard null for PHP 8.5+).
+		if ( is_string( $input ) && in_array( $input, array( 'top', 'bottom', 'left', 'right', 'center' ), true ) ) {
 			return $input;
-		} else {
-			// Else, return default value
-			return $setting->default;
 		}
+
+		return $setting->default;
 	}
 
 	// Login Customizer Panel

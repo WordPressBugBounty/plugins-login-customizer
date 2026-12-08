@@ -2,7 +2,7 @@
 /**
  * login Customizer setup settings
  * Which includes the WordPress Settings API and Log Data.
- * 
+ *
  * @package 	    LoginCustomizer
  * @author 			WPBrigade
  * @copyright 		Copyright (c) 2021, WPBrigade
@@ -12,6 +12,8 @@
  */
 
 namespace LoginCustomizer\Settings;
+
+defined( 'ABSPATH' ) || exit;
 use LoginCustomizer\Settings\API;
 use LoginCustomizer\Includes\Help;
 
@@ -22,14 +24,13 @@ class Setup {
 	/**
 	 * Constructor
 	 * @since 2.2.0
-	 * 
+	 *
 	 */
-	function __construct() {
+	public function __construct() {
 
 		$this->settings_api = new API;
 		add_action( 'admin_init', array( $this, 'logincust_setting_init' ) );
 		add_action( 'admin_menu', array( $this, 'logincust_setting_menu' ) );
-		// add_action( 'wp_enqueue_scripts', array( $this, 'logincust_setting_enqueue' ) );
 		add_action( 'wp_ajax_logincust_help', array( $this, 'logincust_help' ) );
     }
 
@@ -39,7 +40,7 @@ class Setup {
 	 * @since 2.2.0
 	 * @return void
 	 */
-	function logincust_help() {
+	public function logincust_help() {
 
 		check_ajax_referer( 'login_customizer_log_nonce', 'security' );
 
@@ -55,7 +56,7 @@ class Setup {
 	/**
 	 * Initialize Login Customizer settings.
 	 */
-	function logincust_setting_init() {
+	public function logincust_setting_init() {
 
 		//Set the settings sections & fields.
 		$this->settings_api->set_sections( $this->get_settings_sections() );
@@ -68,11 +69,11 @@ class Setup {
 	/**
 	 * Login Customizer Admin Menu's
 	 * @since 2.2.0
-	 */ 
-	function logincust_setting_menu() {
+	 */
+	public function logincust_setting_menu() {
 
 		global $submenu;
-		add_action( 'admin_head', array( $this, 'loginCustomizerIcon' ) ); // admin_head is a hook loginCustomizerIcon is a function we are adding it to the hook
+		add_action( 'admin_head', array( $this, 'login_customizer_icon' ) ); // admin_head is a hook login_customizer_icon is a function we are adding it to the hook
 
 		$options = get_option( 'login_customizer_settings', array() );
 
@@ -100,7 +101,7 @@ class Setup {
 	 * @since 2.2.0
 	 * @return void
 	 */
-	function loginCustomizerIcon() {
+	public function login_customizer_icon() {
 
 		$dashicon = LOGINCUST_FREE_RESOURCES . '/login-customizer-dashicon/icomoon.';
 		$rand = '?mhskqw';
@@ -122,12 +123,12 @@ class Setup {
 		  font-weight: normal;
 		  font-style: normal;
 		}
-  
+
 		.icon-login-customizer-dashicon:before {
 		  content: '\\e901';
 		  color: #fff;
 		}
-  
+
 		#adminmenu li#toplevel_page_login-customizer>a>div.wp-menu-image:before{
 		  content: '\\e901';
 		  font-family: 'login-customizer' !important;
@@ -137,7 +138,7 @@ class Setup {
 		  font-variant: normal;
 		  text-transform: none;
 		  line-height: 1;
-  
+
 		  /* Better Font Rendering =========== */
 		  -webkit-font-smoothing: antialiased;
 		  -moz-osx-font-smoothing: grayscale;
@@ -146,11 +147,23 @@ class Setup {
 	  }
 
 	/**
-	* Settings section/s 
+	 * Deprecated alias of login_customizer_icon(), kept for backward compatibility.
+	 *
+	 * @since 2.2.0
+	 * @deprecated 2.6.0 Use login_customizer_icon() instead.
+	 * @return void
+	 */
+	public function loginCustomizerIcon() { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.MethodNameInvalid
+		_deprecated_function( __METHOD__, '2.6.0', __CLASS__ . '::login_customizer_icon()' );
+		$this->login_customizer_icon();
+	}
+
+	/**
+	* Settings section/s
 	* @since 2.2.0
 	* @return void
 	*/
-	function get_settings_sections() {
+	public function get_settings_sections() {
 
 		$options = get_option( 'login_customizer_settings', array() );
 
@@ -170,9 +183,7 @@ class Setup {
 			),
 		);
 
-		$sections = apply_filters( 'login_customizer_settings_tab', $logincust_general_tab );
-
-		return $sections;
+		return apply_filters( 'login_customizer_settings_tab', $logincust_general_tab );
 	}
 
 	/**
@@ -180,7 +191,7 @@ class Setup {
 	*
 	* @return array settings fields
 	*/
-	function get_settings_fields() {
+	public function get_settings_fields() {
 
 		/**
 		* [$free_fields array of free fields]
@@ -225,9 +236,8 @@ class Setup {
 
 		$_settings_fields = apply_filters( 'login_customizer_pro_settings', $_free_fields );
 		$settings_fields  = array( 'logincust_setting' => $_settings_fields );
-		$tab              = apply_filters( 'login_customizer_settings_fields', $settings_fields );
 
-		return $tab;
+		return apply_filters( 'login_customizer_settings_fields', $settings_fields );
 	}
 
 	/**
@@ -236,7 +246,7 @@ class Setup {
 	 * @since 2.1.9
 	 * @return array the total fields which are to be removed on uninstall.
 	 */
-	function logincust_uninstall_field( $fields_list ) {
+	public function logincust_uninstall_field( $fields_list ) {
 
 		$logincust_uninstall = array(
 			array(
@@ -256,7 +266,7 @@ class Setup {
 	 * @since 2.1.9
 	 * @return array
 	 */
-	function logincust_uninstall_tool( $_free_fields ) {
+	public function logincust_uninstall_tool( $_free_fields ) {
 
 		if ( is_multisite() && ! apply_filters( 'logincust_multisite_uninstall_tool', false ) ) {
 			if ( get_current_blog_id() == '1' ) {
@@ -317,7 +327,7 @@ class Setup {
 	 * @since 2.2.0
 	 * @return void
 	 */
-	function plugin_page() {
+	public function plugin_page() {
 
 		$image = LOGINCUST_FREE_URL.'Settings/Assets/logincust-settings-icon.png';
 		echo '<div class="wrap logincust-admin-setting">';
@@ -337,15 +347,13 @@ class Setup {
 	* @since 2.2.0
 	* @return void
 	*/
-	function logincust_help_page() {
+	public function logincust_help_page() {
 
 		$html = '<div class="logincust-help-page">';
 		$html .= '<h2>Help & Troubleshooting</h2>';
 		$html .= sprintf( __( 'Free plugin support is available on the %1$s plugin support forums%2$s.', 'login-customizer' ), '<a href="https://wordpress.org/support/plugin/login-customizer" target="_blank">', '</a>' );
-		// $html .="<br /><br />";
 
 		$html .="<br />";
-		// $html .= 'Found a bug or have a feature request? Please submit an issue <a href="https://loginpress.pro/contact/" target="_blank">here</a>!';
 		$html .= '<pre><textarea rows="25" cols="75" readonly="readonly">';
 		$html .=  Help::get_sysinfo();
 		$html .= '</textarea></pre>';
@@ -361,7 +369,7 @@ class Setup {
 	* @since 2.2.0
 	* @return array page names with key value pairs
 	*/
-	function get_pages() {
+	public function get_pages() {
 
 		$pages = get_pages();
 		$pages_options = array();

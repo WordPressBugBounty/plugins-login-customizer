@@ -29,7 +29,7 @@ if ( ! class_exists( 'Deactivate_Login_Customizer' ) ) :
 	 * Ajax Calls for Deactivation box
 	 *
 	 * @return void
-	 * 
+	 *
 	 */
 	public static function init() {
 
@@ -103,7 +103,7 @@ if ( ! class_exists( 'Deactivate_Login_Customizer' ) ) :
 			'plugin_name' 	    => 'Login Customizer Free',
 		);
 
-		$response = wp_remote_post( LOGINCUST_FEEDBACK_SERVER, array(
+		wp_remote_post( LOGINCUST_FEEDBACK_SERVER, array(
 			'method'      => 'POST',
 			'timeout'     => 5,
 			'httpversion' => '1.0',
@@ -119,4 +119,3 @@ if ( ! class_exists( 'Deactivate_Login_Customizer' ) ) :
 
 endif;
 new Deactivate_Login_Customizer();
-?>

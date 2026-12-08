@@ -21,14 +21,14 @@ include_once ABSPATH . 'wp-includes/class-wp-customize-control.php';
 
 /**
  * Button Section in customizer
- * 
+ *
  * @version 2.2.0
  */
 
 class Button{
-	
-	function __construct( $wp_customize ) {
-				
+
+	public function __construct( $wp_customize ) {
+
 		$wp_customize->add_section(
 			'logincust_button_section',
 			array(
@@ -95,18 +95,16 @@ class Button{
 				'sanitize_callback' => function( $input, $setting ) {
 					// global wp_customize
 					global $wp_customize;
-					
+
 					// Get control ID
 					$control = $wp_customize->get_control( $setting->id );
-			
-					// Check if option exists in choice array
-					if ( array_key_exists( $input, $control->choices ) ) {
-						// If it does, return the value
+
+					// Check if option exists in choice array (guard null for PHP 8.5+).
+					if ( is_string( $input ) && array_key_exists( $input, $control->choices ) ) {
 						return $input;
-					} else {
-						// Else, return default value
-						return $setting->default;
 					}
+
+					return $setting->default;
 				},
 				'transport' => 'postMessage',
 			)

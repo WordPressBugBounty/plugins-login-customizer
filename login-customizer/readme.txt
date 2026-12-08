@@ -1,11 +1,11 @@
 === Custom Login Page Customizer ===
-Requires at least: 4.0
-Tested up to: 6.9
+Requires at least: 5.0
+Tested up to: 7.2
 Contributors: hardeepasrani, hiddenpearls
 Donate link: https://wpbrigade.com/go/donate-login-customizer
 Author URI: https://loginpress.pro/?utm_source=login-customizer-lite&utm_medium=author-url-link
 Tags: login, customizer, wp login, login page, custom login
-Stable tag: 2.5.4
+Stable tag: 2.6.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -105,12 +105,27 @@ Please visit <a target="_blank" rel="nofollow" href="https://loginpress.pro/?utm
 
 == Upgrade Notice ==
 
-= 2.5.4 =
-* Update immediately - compatible with 6.9
+= 2.6.0 =
+* Update immediately - new placeholder fields, `Hide Labels` option and compatible with 7.2
 
 == Changelog ==
 
-= 2.5.4 – 2025-01-06 =
+= 2.6.0 – 2026-12-08 =
+* New Feature: Added placeholder fields for the Login, Register and Lost Password forms.
+* New Feature: Added `Hide Labels` option to hide the form labels.
+* Enhancement: Excluded the `Login Customizer` page from navigation menus and page lists.
+* Enhancement: Excluded the `Login Customizer` page from WordPress core, Yoast, All in One SEO, SEOPress, The SEO Framework, Squirrly and Jetpack sitemaps.
+* Enhancement: Added `noindex` to the `Login Customizer` page.
+* Enhancement: Form Height in `%` now applies as a percentage of the screen height.
+* Enhancement: Switching templates no longer resets the Logo, Logo URL and Remember Me settings.
+* Enhancement: Code quality improvements.
+* Enhancement: Updated the Freemius latest SDK v2.13.1.
+* Bugfix: Live preview of the Register, Lost Password, Privacy Policy, Back to Website and Logo URL options in the Customizer.
+* Bugfix: Placeholders added by themes or other plugins were cleared on the login page.
+* Compatibility: Compatible with WordPress 7.2
+* Compatibility: Compatible with PHP 8.5
+
+= 2.5.4 – 2026-01-06 =
 * Security: Fixed a vulnerability in the user registration process.
 * Compatibility: Compatible with WordPress 6.9
 

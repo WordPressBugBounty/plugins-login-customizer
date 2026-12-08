@@ -12,6 +12,8 @@
 
 namespace LoginCustomizer;
 
+defined( 'ABSPATH' ) || exit;
+
 use LoginCustomizer\Essentials;
 use LoginCustomizer\Includes\Plugin_Meta;
 use LoginCustomizer\Includes\Notification;
@@ -37,7 +39,7 @@ class Plugin {
 	 * @since 2.1.0
 	 * @version 2.3.2
 	 */
-	function __construct() {
+	public function __construct() {
 
 		/**
 		 * Instance of Essentials Class for Defining Variables

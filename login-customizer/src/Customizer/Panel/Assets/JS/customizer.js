@@ -49,7 +49,7 @@ jQuery( document ).ready( function( $ ) {
 			if ( isExpanding ) {
 
 				// Only send the previewer to the login Customizer page, if we're not already on it.
-				var current_url = wp.customize.previewer.previewUrl();
+				let current_url = wp.customize.previewer.previewUrl();
 					current_url = current_url.includes( logincust_script.page );
 
 				if ( ! current_url ) {
@@ -123,12 +123,12 @@ jQuery( document ).ready( function( $ ) {
 
 	wp.customize( 'login_customizer_options[logincust_button_border_width]', function( setting ) {
 		setting.bind( function( value ) {
-			if ( value !== '0px' ) {
-				$( '#customize-control-login_customizer_options-logincust_button_border' ).show();
-				$( '#customize-control-login_customizer_options-logincust_button_hover_border' ).show();
-			} else {
+			if ( value === '0px' ) {
 				$( '#customize-control-login_customizer_options-logincust_button_border' ).hide();
 				$( '#customize-control-login_customizer_options-logincust_button_hover_border' ).hide();
+			} else {
+				$( '#customize-control-login_customizer_options-logincust_button_border' ).show();
+				$( '#customize-control-login_customizer_options-logincust_button_hover_border' ).show();
 			}
 		});
 	});
@@ -139,6 +139,9 @@ var materialCSS = '/* Custom CSS for Material Template */\n#login form#loginform
 var materialJS = '// Custom JS for Material Template\nfunction insertAfter( newNode, referenceNode ) {\n    referenceNode.parentNode.insertBefore( newNode, referenceNode.nextSibling );\n}\n\nvar inputFields = document.querySelectorAll( ".input" );\n\ninputFields.forEach( ( field ) => {\n\tvar bar = document.createElement("span");\n\t\tbar.setAttribute( "class", "bar" );\n\tinsertAfter( bar, field );\n});';
 
 var allOptions = [
+	// Template switching only changes visual styles. Functional settings (Disable Logo,
+	// Logo URL, Remember Me, Privacy Policy, Register/Lost Password, Back to Website)
+	// are intentionally not listed here so user preferences are kept.
 	'login_customizer_options[logincust_bg_color]',
 	'login_customizer_options[logincust_bg_image]',
 	'login_customizer_options[logincust_bg_image_size]',
@@ -146,12 +149,10 @@ var allOptions = [
 	'login_customizer_options[logincust_bg_image_repeat]',
 	'login_customizer_options[logincust_bg_image_position_x]',
 	'login_customizer_options[logincust_bg_image_position_y]',
-	'login_customizer_options[logincust_logo_show]',
 	'login_customizer_options[logincust_logo]', // Let's not change the logo for now.
 	'login_customizer_options[logincust_logo_width]',
 	'login_customizer_options[logincust_logo_height]',
 	'login_customizer_options[logincust_logo_padding]',
-	'login_customizer_options[logincust_logo_link]',
 	'login_customizer_options[logincust_form_bg_image]',
 	'login_customizer_options[logincust_form_bg_color]',
 	'login_customizer_options[logincust_form_width]',
@@ -160,8 +161,6 @@ var allOptions = [
 	'login_customizer_options[logincust_form_radius]',
 	'login_customizer_options[logincust_form_shadow_spread]',
 	'login_customizer_options[logincust_form_shadow]',
-	'login_customizer_options[logincust_field_remember_me]',
-	'login_customizer_options[logincust_privacy_policy_link]',
 	'login_customizer_options[logincust_field_width]',
 	'login_customizer_options[logincust_field_font_size]',
 	'login_customizer_options[logincust_field_border_width]',
@@ -204,12 +203,10 @@ var allValues = [
 	'no-repeat',
 	'left',
 	'top',
-	false,
 	'',	// Let's leave logo url empty as well
 	'84px',
 	'84px',
 	'5px',
-	'https://wordpress.org/',
 	'',
 	'#FFFFFF',
 	'320px',
@@ -218,8 +215,6 @@ var allValues = [
 	'0px',
 	'3px',
 	'rgba(0,0,0, 0.13)',
-	false,
-	false,
 	'100%',
 	'24px',
 	'1px',
@@ -260,8 +255,8 @@ function resetOptions( options, values ) {
 			setting.set( values[i] );
 
             // hack to reset color.
-            if( option.indexOf( 'color' ) !== -1 ){
-                var li = 'customize-control-' + option.replace( /\[/g, '-' ).replace( /\]/g, '' );
+            if( option.includes( 'color' ) ){
+                const li = 'customize-control-' + option.replace( /\[/g, '-' ).replace( /\]/g, '' );
                 jQuery( '#' + li + ' button.wp-color-result' ).css( 'background-color', values[i] );
             }
 		});
@@ -304,7 +299,6 @@ wp.customize( 'login_customizer_options[logincust_templates_control]', function(
 			changeValue( 'login_customizer_options[logincust_form_radius]', '10px' );
 			changeValue( 'login_customizer_options[logincust_form_shadow_spread]', '50px' );
 			changeValue( 'login_customizer_options[logincust_form_shadow]', 'rgba(2,2,2,0.3)' );
-			changeValue( 'login_customizer_options[logincust_field_remember_me]', true );
 			changeValue( 'login_customizer_options[logincust_field_border_width]', '0px' );
 			changeValue( 'login_customizer_options[logincust_field_box_shadow]', true );
 			changeValue( 'login_customizer_options[logincust_button_bg]', '#e91e63' );

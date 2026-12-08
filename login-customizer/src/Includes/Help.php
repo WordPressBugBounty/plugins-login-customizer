@@ -9,6 +9,8 @@
  * @version		2.2.0
  */
 namespace LoginCustomizer\Includes;
+
+defined( 'ABSPATH' ) || exit;
 use LoginCustomizer\Essentials;
 
 class Help {
@@ -42,7 +44,11 @@ class Help {
 		$html .= 'Version:                  ' . get_bloginfo( 'version' ) . "\n";
 		$html .= 'Language:                 ' . get_locale() . "\n";
 		$html .= 'Table Prefix:             ' . 'Length: ' . strlen( $wpdb->prefix ) . "\n";
-		$html .= 'WP_DEBUG:                 ' . ( defined( 'WP_DEBUG' ) ? WP_DEBUG ? 'Enabled' : 'Disabled' : 'Not set' ) . "\n";
+		$wp_debug = 'Not set';
+		if ( defined( 'WP_DEBUG' ) ) {
+			$wp_debug = WP_DEBUG ? 'Enabled' : 'Disabled';
+		}
+		$html .= 'WP_DEBUG:                 ' . $wp_debug . "\n";
 		$html .= 'Memory Limit:             ' . WP_MEMORY_LIMIT . "\n";
 
 		// Plugin Configuration
@@ -71,7 +77,6 @@ class Help {
 
 		// PHP configs... now we're getting to the important stuff
 		$html .= "\n" . '-- PHP Configuration --' . "\n\n";
-		// $html .= 'Safe Mode:                ' . ( ini_get( 'safe_mode' ) ? 'Enabled' : 'Disabled' . "\n" );
 		$html .= 'Memory Limit:             ' . ini_get( 'memory_limit' ) . "\n";
 		$html .= 'Post Max Size:            ' . ini_get( 'post_max_size' ) . "\n";
 		$html .= 'Upload Max Filesize:      ' . ini_get( 'upload_max_filesize' ) . "\n";
@@ -87,24 +92,43 @@ class Help {
 		$html .= 'Author:                   ' . $my_theme->get( 'Author' ) . "\n";
 		$html .= 'Version:                  ' . $my_theme->get( 'Version' ) . "\n";
 
+		$html .= self::get_plugins_info();
+
+		$html .= "\n\n". __( 'Total Customized Fields:  ', 'login-customizer' ) . count( $login_customizer ) . "\n";
+		$html .= __( 'Customization Detail:', 'login-customizer' );
+		$html .= $customization;
+
+
+		$html .= "\n" . '### End System Info ###';
+		return $html;
+	}
+
+	/**
+	 * Returns the active, inactive and network active plugins information.
+	 *
+	 * @since 2.6.0
+	 * @return string
+	 */
+	private static function get_plugins_info() {
+
 		// WordPress active plugins
-		$html .= "\n" . '-- WordPress Active Plugins --' . "\n\n";
+		$html = "\n" . '-- WordPress Active Plugins --' . "\n\n";
 		$plugins = get_plugins();
 		$active_plugins = get_option( 'active_plugins', array() );
-
 
 		foreach ( $plugins as $plugin_path => $plugin ) {
 			if ( ! in_array( $plugin_path, $active_plugins, true ) ) {
 				continue;
-				$html .= $plugin['Name'] . ': v(' . $plugin['Version'] . ")\n";
 			}
+			$html .= $plugin['Name'] . ': v(' . $plugin['Version'] . ")\n";
 		}
 
 		// WordPress inactive plugins
 		$html .= "\n" . '-- WordPress Inactive Plugins --' . "\n\n";
 		foreach( $plugins as $plugin_path => $plugin ) {
-			if( in_array( $plugin_path, $active_plugins ) )
+			if( in_array( $plugin_path, $active_plugins ) ) {
 				continue;
+			}
 			$html .= $plugin['Name'] . ': v(' . $plugin['Version'] . ")\n";
 		}
 
@@ -115,18 +139,14 @@ class Help {
 			$active_plugins = get_site_option( 'active_sitewide_plugins', array() );
 			foreach( $plugins as $plugin_path ) {
 				$plugin_base = plugin_basename( $plugin_path );
-				if( ! array_key_exists( $plugin_base, $active_plugins ) )
+				if( ! array_key_exists( $plugin_base, $active_plugins ) ) {
 					continue;
+				}
 				$plugin  = get_plugin_data( $plugin_path );
 				$html .= $plugin['Name'] . ': v(' . $plugin['Version'] . ")\n";
 			}
 		}
-		$html .= "\n\n". __( 'Total Customized Fields:  ', 'login-customizer' ) . count( $login_customizer ) . "\n";
-		$html .= __( 'Customization Detail:', 'login-customizer' );
-		$html .= $customization;
 
-
-		$html .= "\n" . '### End System Info ###';
 		return $html;
 	}
 } // End of Class.

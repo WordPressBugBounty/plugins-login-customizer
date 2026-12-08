@@ -3,9 +3,9 @@
 * Plugin Name: 			Custom Login Page Customizer
 * Plugin URI: 			https://loginpress.pro/?utm_source=login-customizer-lite&utm_medium=plugin-url-link
 * Description: 			Custom Login Customizer plugin allows you to easily customize your login page straight from your WordPress Customizer! Awesome, right?
-* Version: 				2.5.4
-* Requires at least: 	4.0
-* Tested up to:         6.9
+* Version: 				2.6.0
+* Requires at least: 	5.0
+* Tested up to:         7.2
 * Requires PHP:      	5.6
 * Author: 				Hardeep Asrani
 * Author URI: 			https://loginpress.pro/?utm_source=login-customizer-lite&utm_medium=author-url-link
@@ -23,6 +23,8 @@
 * @license			https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
 */
 namespace LoginCustomizer;
+
+defined( 'ABSPATH' ) || exit;
 
 if ( ! function_exists( 'lc_fs2324234' ) ) {
     // Create a helper function for easy SDK access.
@@ -57,8 +59,6 @@ if ( ! function_exists( 'lc_fs2324234' ) ) {
     // Signal that SDK was initiated.
     do_action( 'lc_fs2324234_loaded' );
 }
-
-defined( 'ABSPATH' ) || exit;
 
 include_once 'autoload.php';
 

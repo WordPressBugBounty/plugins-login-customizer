@@ -12,6 +12,8 @@
 
 namespace LoginCustomizer\Customizer;
 
+defined( 'ABSPATH' ) || exit;
+
 /**
  * Constant class.
  *
@@ -24,14 +26,13 @@ class Create_Customizer {
 
 
 	public function __construct() {
-
-
+		// Intentionally empty: setup runs through customizer_settings_creation().
 	}
 
 	public function customizer_settings_creation() {
 
-		require_once( plugin_dir_path( __FILE__ ) . 'Setup.php' );
-		require_once( plugin_dir_path( __FILE__ ) . 'Include_Page_Template.php' );
-		require_once( plugin_dir_path( __FILE__ ) . 'Panel/customizer.php' );
+		require_once plugin_dir_path( __FILE__ ) . 'Setup.php';
+		require_once plugin_dir_path( __FILE__ ) . 'Include_Page_Template.php';
+		require_once plugin_dir_path( __FILE__ ) . 'Panel/customizer.php';
 	}
 }

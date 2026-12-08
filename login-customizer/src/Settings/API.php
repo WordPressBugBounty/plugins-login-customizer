@@ -2,17 +2,19 @@
 
 /**
  * login Customizer Settings API
- * 
+ *
  * @package 	    LoginCustomizer
  * @author 			WPBrigade
  * @copyright 		Copyright (c) 2021, WPBrigade
  * @link 			https://loginpress.pro/
  * @license			https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
  * @since 2.2.0
- * 
+ *
  */
 
 namespace LoginCustomizer\Settings;
+
+defined( 'ABSPATH' ) || exit;
 
   class API {
 
@@ -33,7 +35,7 @@ namespace LoginCustomizer\Settings;
     public function __construct() {
 
       add_action( 'admin_enqueue_scripts', array( $this, 'admin_enqueue_scripts' ) );
-	  
+
     }
 
     /**
@@ -41,9 +43,9 @@ namespace LoginCustomizer\Settings;
 	 * @since 1.0.0
 	 * @version 2.2.0
      */
-    function admin_enqueue_scripts( $hook ) {
+    public function admin_enqueue_scripts( $hook ) {
 
-		if( ( $hook != 'toplevel_page_login-customizer' && $hook != 'login-customizer_page_login-customizer-help' ) ) {
+		if( $hook != 'toplevel_page_login-customizer' && $hook != 'login-customizer_page_login-customizer-help' ) {
 			return;
 		}
 
@@ -64,7 +66,7 @@ namespace LoginCustomizer\Settings;
     *
     * @param array   $sections setting sections array
     */
-    function set_sections( $sections ) {
+    public function set_sections( $sections ) {
       $this->settings_sections = $sections;
 
       return $this;
@@ -75,7 +77,7 @@ namespace LoginCustomizer\Settings;
     *
     * @param array   $section
     */
-    function add_section( $section ) {
+    public function add_section( $section ) {
       $this->settings_sections[] = $section;
 
       return $this;
@@ -86,13 +88,13 @@ namespace LoginCustomizer\Settings;
     *
     * @param array   $fields settings fields array
     */
-    function set_fields( $fields ) {
+    public function set_fields( $fields ) {
       $this->settings_fields = $fields;
 
       return $this;
     }
 
-    function add_field( $section, $field ) {
+    public function add_field( $section, $field ) {
       $defaults = array(
         'name'  => '',
         'label' => '',
@@ -114,17 +116,17 @@ namespace LoginCustomizer\Settings;
     * This function gets the initiated settings sections and fields. Then
     * registers them to WordPress and ready for use.
     */
-    function admin_init() {
+    public function admin_init() {
       //register settings sections
       foreach ( $this->settings_sections as $section ) {
-        if ( false == get_option( $section['id'] ) ) {
+        if ( ! get_option( $section['id'] ) ) {
           add_option( $section['id'] );
         }
 
         if ( isset( $section['desc'] ) && !empty( $section['desc'] ) ) {
           $section['desc'] = '<div class="inside">' . $section['desc'] . '</div>';
           $callback = call_user_func( array( $this, 'get_description' ), $section['desc']  );
-        } else if ( isset( $section['callback'] ) ) {
+        } elseif ( isset( $section['callback'] ) ) {
           $callback = $section['callback'];
         } else {
           $callback = null;
@@ -191,7 +193,7 @@ namespace LoginCustomizer\Settings;
     *
     * @param array   $args settings field args
     */
-    function callback_text( $args ) {
+    public function callback_text( $args ) {
 
       $value       = esc_attr( $this->get_option( $args['id'], $args['section'], $args['std'] ) );
       $size        = isset( $args['size'] ) && !is_null( $args['size'] ) ? $args['size'] : 'regular';
@@ -209,7 +211,7 @@ namespace LoginCustomizer\Settings;
     *
     * @param array   $args settings field args
     * @since 2.2.0    */
-    function callback_email( $args ) {
+    public function callback_email( $args ) {
 
       $value       = esc_attr( $this->get_option( $args['id'], $args['section'], $args['std'] ) );
       $size        = isset( $args['size'] ) && !is_null( $args['size'] ) ? $args['size'] : 'regular';
@@ -228,7 +230,7 @@ namespace LoginCustomizer\Settings;
     *
     * @param array   $args settings field args
     */
-    function callback_url( $args ) {
+    public function callback_url( $args ) {
       $this->callback_text( $args );
     }
 
@@ -237,7 +239,7 @@ namespace LoginCustomizer\Settings;
     *
     * @param array   $args settings field args
     */
-    function callback_number( $args ) {
+    public function callback_number( $args ) {
       $value       = esc_attr( $this->get_option( $args['id'], $args['section'], $args['std'] ) );
       $size        = isset( $args['size'] ) && !is_null( $args['size'] ) ? $args['size'] : 'regular';
       $type        = isset( $args['type'] ) ? $args['type'] : 'number';
@@ -258,7 +260,7 @@ namespace LoginCustomizer\Settings;
     * @param array   $args settings field args
     * @version 1.0.23
     */
-    function callback_checkbox( $args ) {
+    public function callback_checkbox( $args ) {
 
       $value = esc_attr( $this->get_option( $args['id'], $args['section'], $args['std'] ) );
 
@@ -278,7 +280,7 @@ namespace LoginCustomizer\Settings;
     * @param array   $args settings field args
     * @version 1.0.23
     */
-    function callback_multicheck( $args ) {
+    public function callback_multicheck( $args ) {
 
       $value = $this->get_option( $args['id'], $args['section'], $args['std'] );
       $html  = '<fieldset>';
@@ -301,7 +303,7 @@ namespace LoginCustomizer\Settings;
     *
     * @param array   $args settings field args
     */
-    function callback_radio( $args ) {
+    public function callback_radio( $args ) {
 
       $value = $this->get_option( $args['id'], $args['section'], $args['std'] );
       $html  = '<fieldset>';
@@ -323,7 +325,7 @@ namespace LoginCustomizer\Settings;
     *
     * @param array   $args settings field args
     */
-    function callback_select( $args ) {
+    public function callback_select( $args ) {
 
       $value = esc_attr( $this->get_option( $args['id'], $args['section'], $args['std'] ) );
       $size  = isset( $args['size'] ) && !is_null( $args['size'] ) ? $args['size'] : 'regular';
@@ -344,7 +346,7 @@ namespace LoginCustomizer\Settings;
     *
     * @param array   $args settings field args
     */
-    function callback_textarea( $args ) {
+    public function callback_textarea( $args ) {
 
       $value       = esc_textarea( $this->get_option( $args['id'], $args['section'], $args['std'] ) );
       $size        = isset( $args['size'] ) && !is_null( $args['size'] ) ? $args['size'] : 'regular';
@@ -362,7 +364,7 @@ namespace LoginCustomizer\Settings;
     * @param array   $args settings field args
     * @return string
     */
-    function callback_html( $args ) {
+    public function callback_html( $args ) {
       echo $this->get_field_description( $args );
     }
 
@@ -371,7 +373,7 @@ namespace LoginCustomizer\Settings;
     *
     * @param array   $args settings field args
     */
-    function callback_wysiwyg( $args ) {
+    public function callback_wysiwyg( $args ) {
 
       $value = $this->get_option( $args['id'], $args['section'], $args['std'] );
       $size  = isset( $args['size'] ) && !is_null( $args['size'] ) ? $args['size'] : '500px';
@@ -401,11 +403,10 @@ namespace LoginCustomizer\Settings;
     *
     * @param array   $args settings field args
     */
-    function callback_file( $args ) {
+    public function callback_file( $args ) {
 
       $value = esc_attr( $this->get_option( $args['id'], $args['section'], $args['std'] ) );
       $size  = isset( $args['size'] ) && !is_null( $args['size'] ) ? $args['size'] : 'regular';
-      $id    = $args['section']  . '[' . $args['id'] . ']';
       $label = isset( $args['options']['button_label'] ) ? $args['options']['button_label'] : __( 'Choose File' );
 
       $html  = sprintf( '<input type="text" class="%1$s-text wpsa-url" id="%2$s[%3$s]" name="%2$s[%3$s]" value="%4$s"/>', $size, $args['section'], $args['id'], $value );
@@ -420,7 +421,7 @@ namespace LoginCustomizer\Settings;
     *
     * @param array   $args settings field args
     */
-    function callback_password( $args ) {
+    public function callback_password( $args ) {
 
       $value = esc_attr( $this->get_option( $args['id'], $args['section'], $args['std'] ) );
       $size  = isset( $args['size'] ) && !is_null( $args['size'] ) ? $args['size'] : 'regular';
@@ -436,7 +437,7 @@ namespace LoginCustomizer\Settings;
     *
     * @param array   $args settings field args
     */
-    function callback_color( $args ) {
+    public function callback_color( $args ) {
 
       $value = esc_attr( $this->get_option( $args['id'], $args['section'], $args['std'] ) );
       $size  = isset( $args['size'] ) && !is_null( $args['size'] ) ? $args['size'] : 'regular';
@@ -452,7 +453,7 @@ namespace LoginCustomizer\Settings;
     *
     * @return mixed
     */
-    function sanitize_options( $options ) {
+    public function sanitize_options( $options ) {
 
       if ( !$options ) {
         return $options;
@@ -464,7 +465,6 @@ namespace LoginCustomizer\Settings;
         // If callback is set, call it
         if ( $sanitize_callback ) {
           $options[ $option_slug ] = call_user_func( $sanitize_callback, $option_value );
-          continue;
         }
       }
 
@@ -478,13 +478,13 @@ namespace LoginCustomizer\Settings;
     *
     * @return mixed string or bool false
     */
-    function get_sanitize_callback( $slug = '' ) {
+    public function get_sanitize_callback( $slug = '' ) {
       if ( empty( $slug ) ) {
         return false;
       }
 
       // Iterate over registered fields and see if we can find proper callback
-      foreach( $this->settings_fields as $section => $options ) {
+      foreach( $this->settings_fields as $options ) {
         foreach ( $options as $option ) {
           if ( $option['name'] != $slug ) {
             continue;
@@ -506,7 +506,7 @@ namespace LoginCustomizer\Settings;
     * @param string  $default default text if it's not found
     * @return string
     */
-    function get_option( $option, $section, $default = '' ) {
+    public function get_option( $option, $section, $default = '' ) {
 
       $options = get_option( $section );
 
@@ -522,7 +522,7 @@ namespace LoginCustomizer\Settings;
     *
     * Shows all the settings section labels as tab
     */
-    function show_navigation() {
+    public function show_navigation() {
       $html = '<h2 class="nav-tab-wrapper">';
 
       foreach ( $this->settings_sections as $tab ) {
@@ -542,7 +542,7 @@ namespace LoginCustomizer\Settings;
     * This function displays every sections in a different form.
     * @since 2.2.0    * @version 1.1.6
     */
-    function show_forms() {
+    public function show_forms() {
       ?>
       <div class="metabox-holder logincust-settings">
         <?php foreach ( $this->settings_sections as $form ) : ?>
@@ -571,9 +571,7 @@ namespace LoginCustomizer\Settings;
           <div class="inside">
             <p><?php _e( 'Got a Question, Idea, Problem or Praise?', 'login-customizer' ); ?></p>
             <ul>
-              <li>» <a href="https://wordpress.org/support/plugin/login-customizer" target="_blank"><?php _e( 'Support Request', 'login-customizer' ); ?></a></li>
-              <!-- <li>» <a href="#" target="_blank">Common Caching Issues Resolutions</a></li> -->
-            </ul>
+              <li>» <a href="https://wordpress.org/support/plugin/login-customizer" target="_blank"><?php _e( 'Support Request', 'login-customizer' ); ?></a></li>            </ul>
           </div>
         </div> <!-- logincust-support -->
       </div>
@@ -586,7 +584,7 @@ namespace LoginCustomizer\Settings;
     *
     * This code uses localstorage for displaying active tabs
     */
-    function script() {
+    public function script() {
       ?>
       <script>
       jQuery(document).ready(function($) {
@@ -661,7 +659,7 @@ namespace LoginCustomizer\Settings;
         $this->_style_fix();
       }
 
-      function _style_fix() {
+      public function _style_fix() {
         global $wp_version;
 
         if ( version_compare( $wp_version, '3.8', '<=' ) ) : ?>
@@ -676,26 +674,28 @@ namespace LoginCustomizer\Settings;
 
       /**
       * Get Section Description
-      * @param  string $desc [description]  
+      * @param  string $desc [description]
 	  */
-     	function get_description( $desc ) {
+     	public function get_description( $desc ) {
      		return $desc;
      	}
 
      	/**
-     	* Prints out all settings sections added to a particular settings page     
+     	* Prints out all settings sections added to a particular settings page
 		*/
-     	function do_settings_sections( $page ) {
+     	public function do_settings_sections( $page ) {
      		global $wp_settings_sections, $wp_settings_fields;
 
-     		if ( !isset($wp_settings_sections) || !isset($wp_settings_sections[$page]) )
-     		return;
+     		if ( !isset($wp_settings_sections) || !isset($wp_settings_sections[$page]) ) {
+     			return;
+     		}
 
      		foreach ( (array) $wp_settings_sections[$page] as $section ) {
      			echo "<h3>{$section['title']}</h3>\n";
      			echo  $section['callback'] ;
-     			if ( !isset($wp_settings_fields) || !isset($wp_settings_fields[$page]) || !isset($wp_settings_fields[$page][$section['id']]) )
-     			continue;
+     			if ( !isset($wp_settings_fields) || !isset($wp_settings_fields[$page]) || !isset($wp_settings_fields[$page][$section['id']]) ) {
+     				continue;
+     			}
      			echo '<table class="form-table">';
      			do_settings_fields($page, $section['id']);
      			echo '</table>';
