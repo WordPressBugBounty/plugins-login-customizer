@@ -22,6 +22,10 @@
 
 namespace LoginCustomizer\Customizer\Panel\Controls;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
+
 include_once ABSPATH . 'wp-includes/class-wp-customize-control.php';
 
 /**
@@ -51,15 +55,17 @@ class Alpha extends \WP_Customize_Control {
 	 * @return void
 	 */
 	public function enqueue() {
-		wp_enqueue_script( 'logincust-alpha', LOGINCUST_FREE_URL . 'Customizer/Panel/Controls/Assets/JS/alpha-control.js', array( 'jquery' ), null, true );
-		wp_enqueue_style( 'logincust-alpha', LOGINCUST_FREE_URL . 'Customizer/Panel/Controls/Assets/CSS/alpha_control.css' );
+		wp_enqueue_script( 'logincust-alpha', LOGINCUST_FREE_URL . 'Customizer/Panel/Controls/Assets/JS/alpha-control.js', array( 'jquery' ), LOGINCUST_FREE_VERSION . '.' . filemtime( LOGINCUST_DIR_PATH . 'Customizer/Panel/Controls/Assets/JS/alpha-control.js' ), true );
+		wp_enqueue_style( 'logincust-alpha', LOGINCUST_FREE_URL . 'Customizer/Panel/Controls/Assets/CSS/alpha_control.css', array(), LOGINCUST_FREE_VERSION );
 	}
 
 	public function render_content() { ?>
 		<span class="customize-control-title"><?php echo esc_html( $this->label ); ?></span>
-		<span class="customize-control-description"><?php echo esc_html( $this->description ); ?></span>
+		<?php if ( ! empty( $this->description ) ) : ?>
+			<span class="customize-control-description"><?php echo esc_html( $this->description ); ?></span>
+		<?php endif; ?>
 		<label>
-			<input type="text" data-palette="<?php echo $this->palette; ?>" data-default-color="<?php echo $this->setting->default; ?>" value="<?php echo intval( $this->value() ); ?>" class="logincust-color-control" <?php $this->link(); ?>  />
+			<input type="text" data-palette="<?php echo $this->palette; ?>" data-default-color="<?php echo $this->setting->default; ?>" value="<?php echo esc_attr( $this->value() ); ?>" class="logincust-color-control" <?php $this->link(); ?>  />
 		</label>
 		<?php
 	}

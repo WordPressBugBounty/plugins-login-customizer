@@ -17,6 +17,10 @@ use LoginCustomizer\Customizer\Panel\Controls\Alpha;
 use LoginCustomizer\Customizer\Panel\Controls\Padding;
 use LoginCustomizer\Customizer\Panel\Controls\Range_Slider;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
+
 include_once ABSPATH . 'wp-includes/class-wp-customize-control.php';
 
 /**
@@ -41,7 +45,7 @@ class Button{
 		$wp_customize->add_setting(
 			'login_customizer_options[logincust_button_bg]',
 			array(
-				'default' => '#2EA2CC',
+				'default' => '#3858E9',
 				'type' => 'option',
 				'capability' => 'edit_theme_options',
 				'sanitize_callback' => 'sanitize_hex_color',
@@ -65,7 +69,7 @@ class Button{
 		$wp_customize->add_setting(
 			'login_customizer_options[logincust_button_hover_bg]',
 			array(
-				'default' => '#1E8CBE',
+				'default' => '#2145E6',
 				'type' => 'option',
 				'capability' => 'edit_theme_options',
 				'sanitize_callback' => 'sanitize_hex_color',
@@ -130,7 +134,7 @@ class Button{
 				'default' => '63px',
 				'type' => 'option',
 				'capability' => 'edit_theme_options',
-				'sanitize_callback' => 'esc_html',
+				'sanitize_callback' => 'logincust_sanitize_css_value',
 				'transport' => 'postMessage',
 			)
 		);
@@ -162,7 +166,7 @@ class Button{
 				'default' => '32px',
 				'type' => 'option',
 				'capability' => 'edit_theme_options',
-				'sanitize_callback' => 'esc_html',
+				'sanitize_callback' => 'logincust_sanitize_css_value',
 				'transport' => 'postMessage',
 			)
 		);
@@ -194,7 +198,7 @@ class Button{
 				'default' => '13px',
 				'type' => 'option',
 				'capability' => 'edit_theme_options',
-				'sanitize_callback' => 'esc_html',
+				'sanitize_callback' => 'logincust_sanitize_css_value',
 				'transport' => 'postMessage',
 			)
 		);
@@ -247,10 +251,10 @@ class Button{
 		$wp_customize->add_setting(
 			'login_customizer_options[logincust_button_padding]',
 			array(
-				'default' => '0 12px 2px',
+				'default' => '0 16px',
 				'type' => 'option',
 				'capability' => 'edit_theme_options',
-				'sanitize_callback' => 'esc_html',
+				'sanitize_callback' => 'logincust_sanitize_css_value',
 				'transport' => 'postMessage',
 			)
 		);
@@ -260,7 +264,7 @@ class Button{
 				$wp_customize,
 				'login_customizer_options[logincust_button_padding]',
 				array(
-					'label' => __( 'Padding', 'login-customizer' ),
+					'label' => __( 'Padding (px)', 'login-customizer' ),
 					'section' => 'logincust_button_section',
 					'priority' => 40,
 					'settings' => 'login_customizer_options[logincust_button_padding]',
@@ -274,7 +278,7 @@ class Button{
 				'default' => '1px',
 				'type' => 'option',
 				'capability' => 'edit_theme_options',
-				'sanitize_callback' => 'esc_html',
+				'sanitize_callback' => 'logincust_sanitize_css_value',
 				'transport' => 'postMessage',
 			)
 		);
@@ -303,7 +307,7 @@ class Button{
 		$wp_customize->add_setting(
 			'login_customizer_options[logincust_button_border]',
 			array(
-				'default' => '#0074A2',
+				'default' => '#3858E9',
 				'type' => 'option',
 				'capability' => 'edit_theme_options',
 				'sanitize_callback' => 'sanitize_hex_color',
@@ -327,7 +331,7 @@ class Button{
 		$wp_customize->add_setting(
 			'login_customizer_options[logincust_button_hover_border]',
 			array(
-				'default' => '#0074A2',
+				'default' => '#2145E6',
 				'type' => 'option',
 				'capability' => 'edit_theme_options',
 				'sanitize_callback' => 'sanitize_hex_color',
@@ -354,7 +358,7 @@ class Button{
 				'default' => '0px',
 				'type' => 'option',
 				'capability' => 'edit_theme_options',
-				'sanitize_callback' => 'esc_html',
+				'sanitize_callback' => 'logincust_sanitize_css_value',
 				'transport' => 'postMessage',
 			)
 		);
@@ -383,10 +387,10 @@ class Button{
 		$wp_customize->add_setting(
 			'login_customizer_options[logincust_button_shadow]',
 			array(
-				'default' => '#78C8E6',
+				'default' => 'rgba(0,0,0,0)',
 				'type' => 'option',
 				'capability' => 'edit_theme_options',
-				'sanitize_callback' => 'sanitize_text_field',
+				'sanitize_callback' => 'logincust_sanitize_css_value',
 				'transport' => 'postMessage',
 			)
 		);
@@ -407,10 +411,10 @@ class Button{
 		$wp_customize->add_setting(
 			'login_customizer_options[logincust_button_text_shadow]',
 			array(
-				'default' => '#006799',
+				'default' => '',
 				'type' => 'option',
 				'capability' => 'edit_theme_options',
-				'sanitize_callback' => 'sanitize_text_field',
+				'sanitize_callback' => 'logincust_sanitize_css_value',
 				'transport' => 'postMessage',
 			)
 		);

@@ -24,6 +24,11 @@
  * @since 0.1
  */
 namespace LoginCustomizer\Customizer\Panel\Controls;
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
+
 include_once ABSPATH . 'wp-includes/class-wp-customize-control.php';
 
 class Range_Slider extends \WP_Customize_Control {

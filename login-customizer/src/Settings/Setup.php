@@ -29,6 +29,7 @@ class Setup {
 	public function __construct() {
 
 		$this->settings_api = new API;
+		new Analytify_MCP();
 		add_action( 'admin_init', array( $this, 'logincust_setting_init' ) );
 		add_action( 'admin_menu', array( $this, 'logincust_setting_menu' ) );
 		add_action( 'wp_ajax_logincust_help', array( $this, 'logincust_help' ) );
@@ -48,8 +49,8 @@ class Setup {
 			wp_die( 'No cheating, huh!' );
 		}
 
-		$log =  Help::get_sysinfo();
-		echo $log;
+		header( 'Content-Type: text/plain; charset=utf-8' );
+		echo Help::get_sysinfo(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Plain text download.
 		wp_die();
 	}
 
@@ -89,6 +90,8 @@ class Setup {
 		add_menu_page( __( 'Login Customizer', 'login-customizer' ), __( 'Login Customizer', 'login-customizer' ), 'manage_options', "login-customizer", array( $this, 'plugin_page' ), false, 50 );
 
 		add_submenu_page( 'login-customizer', __( 'Settings', 'login-customizer' ), __( 'Settings', 'login-customizer' ), 'manage_options', "login-customizer", array( $this, 'plugin_page' ) );
+
+		add_submenu_page( 'login-customizer', __( 'Analytify MCP', 'login-customizer' ), Analytify_MCP::menu_label(), 'manage_options', Analytify_MCP::url( 'submenu' ) );
 
 		add_submenu_page( 'login-customizer', __( 'Customizer', 'login-customizer' ), __( 'Customizer', 'login-customizer' ), 'manage_options', "$url" );
 
@@ -143,7 +146,8 @@ class Setup {
 		  -webkit-font-smoothing: antialiased;
 		  -moz-osx-font-smoothing: grayscale;
 		}
-		</style>";
+		" . Analytify_MCP::menu_css() . '
+		</style>';
 	  }
 
 	/**
@@ -336,6 +340,11 @@ class Setup {
 		_e( 'Login Customizer - Design your boring WordPress Login page', 'login-customizer' );
 		echo '</h2>';
 
+		// This is a top-level menu page, so WordPress doesn't print the "Settings saved." notice by itself.
+		settings_errors();
+
+		Analytify_MCP::render_notice();
+
 		$this->settings_api->show_navigation();
 		$this->settings_api->show_forms();
 
@@ -354,8 +363,8 @@ class Setup {
 		$html .= sprintf( __( 'Free plugin support is available on the %1$s plugin support forums%2$s.', 'login-customizer' ), '<a href="https://wordpress.org/support/plugin/login-customizer" target="_blank">', '</a>' );
 
 		$html .="<br />";
-		$html .= '<pre><textarea rows="25" cols="75" readonly="readonly">';
-		$html .=  Help::get_sysinfo();
+		$html .= '<pre><textarea rows="25" cols="75" readonly="readonly" style="max-width:100%;">';
+		$html .= esc_textarea( Help::get_sysinfo() );
 		$html .= '</textarea></pre>';
 		$html .= '<input type="button" class="button logincust-log-file" value="' . __( 'Download Log File', 'login-customizer' ) . '"/>';
 		$html .= '<span class="log-file-sniper"><img src="' . admin_url( 'images/wpspin_light.gif' ) . '" /></span>';

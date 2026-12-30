@@ -251,7 +251,7 @@ defined( 'ABSPATH' ) || exit;
 	* @return void
 	*/
 	public function logincust_always_checked_rememberme() {
-		echo "<script>document.getElementById('rememberme').checked = true;</script>";
+		echo "<script>(function(){var r=document.getElementById('rememberme');if(r){r.checked=true;}})();</script>";
 	}
 
 

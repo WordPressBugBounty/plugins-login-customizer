@@ -15,6 +15,10 @@ namespace LoginCustomizer\Customizer\Panel\Sections;
 use LoginCustomizer\Customizer\Panel\Controls\Radio_Images;
 use LoginCustomizer\Customizer\Panel\Sanitizers;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
+
 include_once ABSPATH . 'wp-includes/class-wp-customize-control.php';
 
 class Templates extends Sanitizers{

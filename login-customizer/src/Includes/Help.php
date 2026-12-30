@@ -30,7 +30,9 @@ class Help {
 		$login_order      = isset( $settings['login_order'] ) ? $settings['login_order'] : 'Default';
 		$auto_remember_me = isset( $settings['auto_remember_me'] ) ? $settings['auto_remember_me'] : 'off';
 		$auto_remember_me = ( 'off' === $auto_remember_me ) ? 'Disabled' : 'Enabled';
-		$customization    = isset( $login_customizer ) ? print_r( $login_customizer, true ) : 'No customization yet';
+		// Older installs also stored a numbered list of setting names; leave those out of the report.
+		$login_customizer = array_filter( (array) $login_customizer, 'is_string', ARRAY_FILTER_USE_KEY );
+		$customization    = $login_customizer ? print_r( $login_customizer, true ) : 'No customization yet';
 		$enable_switcher  = isset( $settings['enable_language_switcher'] ) ? $settings['enable_language_switcher'] : 'off';
 		$enable_switcher  = ( 'off' === $enable_switcher ) ? 'Disabled' : 'Enabled';
 

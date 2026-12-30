@@ -15,6 +15,11 @@ jQuery( document ).ready( function( $ ) {
 		$( '#customize-control-login_customizer_options-logincust_bg_size' ).hide();
 	}
 
+	// "Fill Screen" (cover) always covers the whole screen, so Background Repeat has no effect.
+	if ( wp.customize( 'login_customizer_options[logincust_bg_image_size]' )._value === 'cover' ) {
+		$( '#customize-control-login_customizer_options-logincust_bg_image_repeat' ).hide();
+	}
+
 	if (  wp.customize('login_customizer_options[logincust_logo_show]' )._value == 1) {
 		$( '#customize-control-login_customizer_options-logincust_logo' ).hide();
 		$( '#customize-control-login_customizer_options-logincust_logo_width' ).hide();
@@ -75,7 +80,9 @@ jQuery( document ).ready( function( $ ) {
 				if ( wp.customize( 'login_customizer_options[logincust_bg_image_size]' )._value === 'custom' ) {
 					$( '#customize-control-login_customizer_options-logincust_bg_size' ).show();
 				}
-				$( '#customize-control-login_customizer_options-logincust_bg_image_repeat' ).show();
+				if ( wp.customize( 'login_customizer_options[logincust_bg_image_size]' )._value !== 'cover' ) {
+					$( '#customize-control-login_customizer_options-logincust_bg_image_repeat' ).show();
+				}
 				$( '#customize-control-login_customizer_options-logincust_bg_image_position' ).show();
 			}
 		});
@@ -87,6 +94,13 @@ jQuery( document ).ready( function( $ ) {
 				$( '#customize-control-login_customizer_options-logincust_bg_size' ).show();
 			} else {
 				$( '#customize-control-login_customizer_options-logincust_bg_size' ).hide();
+			}
+
+			// Hide Background Repeat for "Fill Screen"; show it again for other sizes when an image is set.
+			if ( value === 'cover' || wp.customize( 'login_customizer_options[logincust_bg_image]' )._value === '' ) {
+				$( '#customize-control-login_customizer_options-logincust_bg_image_repeat' ).hide();
+			} else {
+				$( '#customize-control-login_customizer_options-logincust_bg_image_repeat' ).show();
 			}
 		});
 	});
@@ -196,7 +210,7 @@ var allOptions = [
 ];
 
 var allValues = [
-	'#F1F1F1',
+	'#F0F0F1',
 	'',
 	'auto',
 	'',
@@ -211,40 +225,40 @@ var allValues = [
 	'#FFFFFF',
 	'320px',
 	'194px',
-	'26px 24px 46px 25px',
+	'26px 24px 26px 24px',
 	'0px',
 	'3px',
-	'rgba(0,0,0, 0.13)',
+	'rgba(0,0,0, 0.04)',
 	'100%',
-	'24px',
+	'16px', // Field font size (WordPress core uses 24px).
 	'1px',
-	'#DDD',
-	'0px',
+	'#8C8F94',
+	'2px',
 	false,
-	'2px 6px 16px 0px',
-	'3px 3px 3px 3px',
+	'0px 6px 16px 0px',
+	'3px 5px 3px 5px',
 	'#FFF',
-	'#333',
-	'#777',
+	'#1E1E1E',
+	'#3C434A',
 	'14px',
-	'#2EA2CC',
-	'#1E8CBE',
+	'#3858E9',
+	'#2145E6',
 	'auto',
 	'63px',
 	'32px',
 	'13px',
 	'#FFF',
-	'0px 12px 2px 12px',
+	'0px 16px 0px 16px',
 	'1px',
-	'3px',
-	'#0074A2',
-	'#0074A2',
+	'2px',
+	'#3858E9',
+	'#2145E6',
 	'0px',
-	'#78C8E6',
-	'#006799',
+	'rgba(0,0,0,0)',
+	'',
 	'13px',
-	'#999',
-	'#2EA2CC',
+	'#50575E',
+	'#183AD6',
 	'/* Your custom CSS goes here */',
 	'// Your custom JS goes here',
 ];
@@ -283,6 +297,7 @@ wp.customize( 'login_customizer_options[logincust_templates_control]', function(
 			changeValue( 'login_customizer_options[logincust_field_radius]', '5px' );
 			changeValue( 'login_customizer_options[logincust_field_border_color]', '#2d2d2d' );
 			changeValue( 'login_customizer_options[logincust_field_color]', '#777' );
+		changeValue( 'login_customizer_options[logincust_field_label]', '#777' );
 			changeValue( 'login_customizer_options[logincust_field_padding]', '3px 10px 3px 10px' );
 			changeValue( 'login_customizer_options[logincust_button_bg]', '#fff' );
 			changeValue( 'login_customizer_options[logincust_button_hover_bg]', '#e2e2e2' );
@@ -314,6 +329,11 @@ wp.customize( 'login_customizer_options[logincust_templates_control]', function(
 			changeValue( 'login_customizer_options[logincust_other_color_hover]', '#dddddd' );
 			changeValue( 'login_customizer_options[logincust_other_css]', materialCSS );
 			changeValue( 'login_customizer_options[logincust_other_js]', materialJS );
+			// Without permission for Custom CSS the underline can't be added, so keep a visible border.
+			if ( ! wp.customize.has( 'login_customizer_options[logincust_other_css]' ) ) {
+				changeValue( 'login_customizer_options[logincust_field_border_width]', '1px' );
+				changeValue( 'login_customizer_options[logincust_field_border_color]', '#d2d2d2' );
+			}
 		}
 	});
 });

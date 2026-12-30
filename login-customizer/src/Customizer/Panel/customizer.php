@@ -50,6 +50,18 @@ function logincust_customize_register( $wp_customize ) {
 	}
 
 	/**
+	 * Sanitizer for values printed into the login page's CSS: nothing may end the declaration or rule.
+	 */
+	function logincust_sanitize_css_value( $value ) {
+		if ( ! is_scalar( $value ) ) {
+			return '';
+		}
+		$value = trim( preg_replace( '#[;{}<>\\\\"\']#', '', sanitize_text_field( (string) $value ) ) );
+		// A comment or an unbalanced bracket would swallow the CSS that follows.
+		return false === strpos( $value, '/*' ) && preg_match( '/^(?:[^()]++|(\((?:[^()]++|(?1))*+\)))*+$/', $value ) ? $value : '';
+	}
+
+	/**
 	 * Sanitizer for Background Position Control
 	 */
 	function logincust_sanitize_position( $input, $setting ) {
@@ -105,7 +117,7 @@ add_action( 'customize_register', 'logincust_customize_register' );
  */
 function logincust_customizer_script() {
 	// Enqueue script to Customizer
-	wp_enqueue_script( 'logincust_control_js', LOGINCUST_FREE_URL . 'Customizer/Panel/Assets/JS/customizer.js', array( 'jquery' ), LOGINCUST_FREE_VERSION, true );
+	wp_enqueue_script( 'logincust_control_js', LOGINCUST_FREE_URL . 'Customizer/Panel/Assets/JS/customizer.js', array( 'jquery' ), LOGINCUST_FREE_VERSION . '.' . filemtime( LOGINCUST_DIR_PATH . 'Customizer/Panel/Assets/JS/customizer.js' ), true );
 
 	// Generate the redirect url.
 	$options = get_option( 'login_customizer_settings', array() );
@@ -125,7 +137,7 @@ add_action( 'customize_controls_print_scripts', 'logincust_customizer_script' );
  */
 function logincust_customizer_preview_script() {
 	// Enqueue script to Customizer Preview
-	wp_enqueue_script( 'logincust_control_preview', LOGINCUST_FREE_URL . 'Customizer/Panel/Assets/JS/customizer-preview.js', array( 'jquery', 'customize-preview' ), LOGINCUST_FREE_VERSION, true );
+	wp_enqueue_script( 'logincust_control_preview', LOGINCUST_FREE_URL . 'Customizer/Panel/Assets/JS/customizer-preview.js', array( 'jquery', 'customize-preview' ), LOGINCUST_FREE_VERSION . '.' . filemtime( LOGINCUST_DIR_PATH . 'Customizer/Panel/Assets/JS/customizer-preview.js' ), true );
 
 	// Generate the redirect url.
 	$options = get_option( 'login_customizer_settings', array() );

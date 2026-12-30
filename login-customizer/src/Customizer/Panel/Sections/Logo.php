@@ -89,7 +89,7 @@ class Logo{
 				'default' => '84px',
 				'type' => 'option',
 				'capability' => 'edit_theme_options',
-				'sanitize_callback' => 'esc_html',
+				'sanitize_callback' => 'logincust_sanitize_css_value',
 				'transport' => 'postMessage',
 			)
 		);
@@ -121,7 +121,7 @@ class Logo{
 				'default' => '84px',
 				'type' => 'option',
 				'capability' => 'edit_theme_options',
-				'sanitize_callback' => 'esc_html',
+				'sanitize_callback' => 'logincust_sanitize_css_value',
 				'transport' => 'postMessage',
 			)
 		);
@@ -153,7 +153,7 @@ class Logo{
 				'default' => '5px',
 				'type' => 'option',
 				'capability' => 'edit_theme_options',
-				'sanitize_callback' => 'esc_html',
+				'sanitize_callback' => 'logincust_sanitize_css_value',
 				'transport' => 'postMessage',
 			)
 		);

@@ -45,12 +45,6 @@ class Custom_Register_Password {
      * @return  string html.
      */
     public function logincust_reg_password_fields() { ?>
-		<style>
-			#registerform {
-			height: 540px !important;
-			/* background: transparent; */
-		}
-		</style>
 		<p class="logincust-reg-pass-wrap">
 			<label for="logincust-reg-pass"><?php _e( 'Password', 'login-customizer' ); ?></label>
 			<input autocomplete="off" name="logincust-reg-pass" id="logincust-reg-pass" class="input" size="20" value="" type="password" />
@@ -105,9 +99,10 @@ class Custom_Register_Password {
 
 		// False => User not using WordPress default password.
 		update_user_meta( $user_id, 'default_password_nag', false );
-		if ( isset( $_POST['user_pass'] ) && ! empty( $_POST['user_pass'] ) ) {
-			$password = sanitize_text_field( wp_unslash( $_POST['user_pass'] ) );
-			wp_set_password( $password, $user_id );
+		if ( ! empty( $_POST['user_pass'] ) && is_string( $_POST['user_pass'] ) ) {
+			// A password must be stored exactly as typed. WordPress hashes and checks the slashed request value,
+			// trimmed, so sanitizing or unslashing it here would make the user unable to log in.
+			wp_set_password( trim( $_POST['user_pass'] ), $user_id ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput, WordPress.Security.NonceVerification.Missing
 		}
     }
 

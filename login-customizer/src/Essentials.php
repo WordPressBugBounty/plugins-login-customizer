@@ -17,7 +17,7 @@ defined( 'ABSPATH' ) || exit;
  * Constant class.
  *
  * @since  2.2.0
- * @version 2.6.0
+ * @version 2.6.1
  * @access public
  */
 
@@ -28,7 +28,7 @@ class Essentials {
 	 *
 	 * @var string
 	 */
-	public $version = '2.6.0';
+	public $version = '2.6.1';
 
 	/**
 	 * Class Essentials construct

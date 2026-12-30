@@ -25,11 +25,23 @@
  */
 
 namespace LoginCustomizer\Customizer\Panel\Controls;
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
+
 include_once ABSPATH . 'wp-includes/class-wp-customize-control.php';
 
 class Toggle extends \WP_Customize_Control {
 
 	public $type = 'o2-toggle';
+
+	/**
+	 * Whether the toggle is locked (shown greyed out and not clickable).
+	 *
+	 * @var bool
+	 */
+	public $disabled = false;
 
 	public function enqueue() {
 		wp_enqueue_script( 'o2-toggle', LOGINCUST_FREE_URL . 'Customizer/Panel/Controls/Assets/JS/toggle-control.js', '', '', true );
@@ -46,12 +58,13 @@ class Toggle extends \WP_Customize_Control {
 					<?php
 					$this->link();
 					checked( $this->value() );
+					disabled( $this->disabled );
 					?> />
-				<button type="button" class="o2-btn-toggle" for="<?php echo esc_attr( $this->id ); ?>">
+				<button type="button" class="o2-btn-toggle" for="<?php echo esc_attr( $this->id ); ?>" <?php disabled( $this->disabled ); ?> <?php echo $this->disabled ? 'style="opacity:.5;cursor:not-allowed;"' : ''; ?>>
 					<div class="handle"></div>
 				</button>
 				<?php if ( ! empty( $this->description ) ) : ?>
-					<span class="description customize-control-description"><?php echo esc_html( $this->description ); ?></span>
+					<span class="description customize-control-description"><?php echo wp_kses_post( $this->description ); ?></span>
 				<?php endif; ?>
 			</div>
 		</label>

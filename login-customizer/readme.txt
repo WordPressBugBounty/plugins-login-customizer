@@ -5,7 +5,7 @@ Contributors: hardeepasrani, hiddenpearls
 Donate link: https://wpbrigade.com/go/donate-login-customizer
 Author URI: https://loginpress.pro/?utm_source=login-customizer-lite&utm_medium=author-url-link
 Tags: login, customizer, wp login, login page, custom login
-Stable tag: 2.6.0
+Stable tag: 2.6.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -105,10 +105,26 @@ Please visit <a target="_blank" rel="nofollow" href="https://loginpress.pro/?utm
 
 == Upgrade Notice ==
 
-= 2.6.0 =
-* Update immediately - new placeholder fields, `Hide Labels` option and compatible with 7.2
+= 2.6.1 =
+* Update to fix plugin data not being removed on uninstall on most hosts, and several Customizer bugs.
 
 == Changelog ==
+
+= 2.6.1 – 2026-12-29 =
+* Enhancement: The default template now matches the WordPress login page.
+* Enhancement: "Disable Lost Password?" now also blocks direct access to the Lost Password page.
+* Enhancement: Reduced the default field font size to 16px. Saved font sizes are kept.
+* Enhancement: "Disable Privacy policy?" is locked until a Privacy Policy page exists.
+* Enhancement: Code quality improvements and removed unused code.
+* Security: Custom CSS and JavaScript now require the matching user capability.
+* Security: Hardened Customizer CSS values and System Info output.
+* Bugfix: Uninstall now removes plugin data on Linux hosts and follows each site's choice on multisite.
+* Bugfix: Passwords set on the registration form are saved exactly as typed.
+* Bugfix: Colour pickers, opacity slider and shadow options now save and preview correctly.
+* Bugfix: The Customizer live preview now matches the login page.
+* Bugfix: Fixed form layout issues on the Register, Lost Password and mobile screens.
+* Bugfix: Fixed a PHP warning and a JavaScript error on the login page.
+* Tweak: Introduced Analytify MCP.
 
 = 2.6.0 – 2026-12-08 =
 * New Feature: Added placeholder fields for the Login, Register and Lost Password forms.

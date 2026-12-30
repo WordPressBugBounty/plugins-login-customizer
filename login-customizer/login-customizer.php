@@ -3,7 +3,7 @@
 * Plugin Name: 			Custom Login Page Customizer
 * Plugin URI: 			https://loginpress.pro/?utm_source=login-customizer-lite&utm_medium=plugin-url-link
 * Description: 			Custom Login Customizer plugin allows you to easily customize your login page straight from your WordPress Customizer! Awesome, right?
-* Version: 				2.6.0
+* Version: 				2.6.1
 * Requires at least: 	5.0
 * Tested up to:         7.2
 * Requires PHP:      	5.6
@@ -56,6 +56,10 @@ if ( ! function_exists( 'lc_fs2324234' ) ) {
 
     // Init Freemius.
     lc_fs2324234();
+
+    // Don't add an uninstall.php: WordPress would run it and skip the Freemius uninstall event.
+    lc_fs2324234()->add_action( 'after_uninstall', array( 'LoginCustomizer\Includes\Uninstaller', 'run' ) );
+
     // Signal that SDK was initiated.
     do_action( 'lc_fs2324234_loaded' );
 }

@@ -276,7 +276,7 @@
 				$("#customize-preview iframe")
 				.contents()
 				.find("#login form#loginform")
-				.css({ 'box-shadow': '0 3px ' + formshadowspread + ' ' + formshadow });
+				.css({ 'box-shadow': '0 1px ' + formshadowspread + ' ' + formshadow });
 			});
 		});
 
@@ -287,7 +287,7 @@
 				$("#customize-preview iframe")
 				.contents()
 				.find("#login form#loginform")
-				.css({ 'box-shadow': '0 3px ' + formshadowspread + ' ' + formshadow });
+				.css({ 'box-shadow': '0 1px ' + formshadowspread + ' ' + formshadow });
 			});
 		});
 //-------------------------------------------- Live Preview Others Section ---------------------------
@@ -333,8 +333,14 @@
 				nav.data( 'logincustLinks', links );
 			}
 
-			var hideRegister = !! wp.customize('login_customizer_options[logincust_field_register_link]')();
-			var hideLostPass = !! wp.customize('login_customizer_options[logincust_field_lost_password]')();
+			// A toggle's setting is only registered when its option is shown (e.g. "Disable Register
+			// Link?" needs "Anyone can register"), so check it exists before reading it.
+			var isOn = function ( id ) {
+				return wp.customize.has( id ) && !! wp.customize( id )();
+			};
+
+			var hideRegister = isOn( 'login_customizer_options[logincust_field_register_link]' );
+			var hideLostPass = isOn( 'login_customizer_options[logincust_field_lost_password]' );
 
 			var visible = links.filter( function ( link ) {
 				var href = link.getAttribute( 'href' ) || '';
@@ -434,7 +440,7 @@
 					$("#customize-preview iframe")
 					.contents()
 					.find("#login form#loginform .input")
-						.css({ 'box-shadow': 'inset 0 1px 2px rgba(0,0,0,.07)' });
+						.css({ 'box-shadow': '0 0 0 transparent' });
 				}
 			});
 		});
@@ -445,6 +451,12 @@
 					.contents()
 					.find("#login form#loginform .input")
 					.css({'margin': newval});
+				// Keep the show/hide password button centered on the field.
+				var marginParts = String( newval ).trim().split( /\s+/ );
+				$("#customize-preview iframe")
+					.contents()
+					.find("#login form#loginform .wp-pwd .wp-hide-pw")
+					.css({ 'top': marginParts[0] || '0', 'bottom': marginParts[2] || '16px', 'height': 'auto', 'min-height': '0', 'display': 'flex', 'align-items': 'center', 'justify-content': 'center' });
 			});
 		});
 
@@ -454,6 +466,11 @@
 					.contents()
 					.find("#login form#loginform .input")
 					.css({ 'padding': newval });
+				// Keep room for the show/hide password button, as the login page does.
+				$("#customize-preview iframe")
+					.contents()
+					.find("#login form#loginform .wp-pwd input.password-input")
+					.css({ 'padding-right': '2.5rem' });
 			});
 		});
 
@@ -546,7 +563,7 @@
 					$("#customize-preview iframe")
 					.contents()
 					.find("#login form .submit .button")
-						.css({'width': customWidth});
+						.css({'width': customWidth, 'min-width': 'max-content'});
 					$("#customize-preview iframe")
 					.contents()
 					.find("#login form .submit .button")
@@ -656,6 +673,18 @@
 			});
 		});
 
+		// Same rule as the frontend: a picked color shows even at spread 0; a spread above 0 falls back to a default color.
+		function buttonBoxShadow() {
+			var spread = parseFloat( buttonshadowspread ) || 0;
+			var color = String( buttonshadow || '' ).replace( /\s/g, '' );
+			var clear = ( '' === color || 'transparent' === color || /^rgba\(\d+,\d+,\d+,0*\.?0*\)$/.test( color ) );
+			if ( clear && spread > 0 ) {
+				color = 'rgba(0,0,0,0.25)';
+				clear = false;
+			}
+			return clear ? 'none' : '0 1px ' + ( buttonshadowspread || '0px' ) + ' ' + color;
+		}
+
 		var buttonshadowspread = wp.customize('login_customizer_options[logincust_button_shadow_spread]')._value;
 		wp.customize('login_customizer_options[logincust_button_shadow_spread]', function (value) {
 			value.bind(function (newval) {
@@ -663,7 +692,7 @@
 				$("#customize-preview iframe")
 				.contents()
 				.find("#login form .submit .button")
-					.css({ 'box-shadow': '0 3px ' + buttonshadowspread + ' ' + buttonshadow });
+					.css({ 'box-shadow': buttonBoxShadow() });
 			});
 		});
 
@@ -674,7 +703,7 @@
 				$("#customize-preview iframe")
 				.contents()
 				.find("#login form .submit .button")
-					.css({ 'box-shadow': '0 1px ' + buttonshadowspread + ' ' + buttonshadow });
+					.css({ 'box-shadow': buttonBoxShadow() });
 			});
 		});
 
@@ -683,7 +712,7 @@
 				$("#customize-preview iframe")
 				.contents()
 				.find("#login form .submit .button")
-					.css({ 'text-shadow': '0 -1px 1px ' + newval + ',1px 0 1px ' + newval + ',0 1px 1px ' + newval + ',-1px 0 1px ' + newval });
+					.css({ 'text-shadow': newval ? '0 -1px 1px ' + newval + ',1px 0 1px ' + newval + ',0 1px 1px ' + newval + ',-1px 0 1px ' + newval : 'none' });
 			});
 		});
 		wp.customize('login_customizer_options[logincust_field_back_blog]', function (value) {
@@ -745,6 +774,16 @@
 				.contents()
 				.find(".privacy-policy-page-link a")
 				.css({ 'color': newval });
+
+				$("#customize-preview iframe")
+				.contents()
+				.find(".language-switcher label, .language-switcher label .dashicons")
+				.css({ 'color': newval });
+
+				$("#customize-preview iframe")
+				.contents()
+				.find(".language-switcher .button")
+				.css({ 'color': newval, 'border-color': newval });
 			});
 		});
 

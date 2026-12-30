@@ -14,6 +14,10 @@
 namespace LoginCustomizer\Customizer\Panel\Sections;
 use LoginCustomizer\Customizer\Panel\Sanitizers;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
+
 include_once ABSPATH . 'wp-includes/class-wp-customize-control.php';
 include_once ABSPATH . 'wp-includes/customize/class-wp-customize-background-position-control.php';
 
@@ -38,7 +42,7 @@ class Background{
 		$wp_customize->add_setting(
 			'login_customizer_options[logincust_bg_color]',
 			array(
-				'default' => '#F1F1F1',
+				'default' => '#F0F0F1',
 				'type' => 'option',
 				'capability' => 'edit_theme_options',
 				'sanitize_callback' => 'sanitize_hex_color',
@@ -110,7 +114,7 @@ class Background{
 			array(
 				'type' => 'option',
 				'capability' => 'edit_theme_options',
-				'sanitize_callback' => 'esc_html',
+				'sanitize_callback' => 'logincust_sanitize_css_value',
 				'transport' => 'postMessage',
 			)
 		);

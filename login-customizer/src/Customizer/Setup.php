@@ -54,15 +54,16 @@ if ( get_option( 'login_customizer_settings' ) ) {
 	);
 
 	// if old options exist, update to new system
+	$values = array();
 	foreach ( $options as $key ) {
 		if ( $existing = get_option( $key ) ) {
-			$options[ $key ] = $existing;
+			$values[ $key ] = $existing;
 			delete_option( $key );
 		}
 	}
 
 	// Add new plugin options
-	add_option( 'login_customizer_options', $options );
+	add_option( 'login_customizer_options', $values );
 	add_option( 'login_customizer_settings', array() );
 
 	// Setup login page

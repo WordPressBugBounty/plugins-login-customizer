@@ -9,6 +9,11 @@
 * @license			https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
 */
 namespace LoginCustomizer\Customizer\Panel\Controls;
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
+
 include_once ABSPATH . 'wp-includes/class-wp-customize-control.php';
 
 /**

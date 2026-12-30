@@ -36,7 +36,7 @@ class Customizer_Enqueue {
 	public function enqueue_js_script(){
 
 			// Enqueue script to Customizer
-			wp_enqueue_script( 'logincust_controls_free_js', LOGINCUST_FREE_URL . '/Templates/js/customizer.js', array( 'jquery' ), null, true );
+			wp_enqueue_script( 'logincust_control_js', LOGINCUST_FREE_URL . 'Customizer/Panel/Assets/JS/customizer.js', array( 'jquery' ), LOGINCUST_FREE_VERSION . '.' . filemtime( LOGINCUST_DIR_PATH . 'Customizer/Panel/Assets/JS/customizer.js' ), true );
 
 				// Generate the redirect url.
 				$options = get_option( 'login_customizer_settings', array() );
@@ -47,7 +47,7 @@ class Customizer_Enqueue {
 				);
 				
 				// Localize Script
-				wp_localize_script( 'logincust_controls_free_js', 'logincust_free', $localize );
+				wp_localize_script( 'logincust_control_js', 'logincust_free', $localize );
 	}
 
 }

@@ -66,7 +66,7 @@ class Form{
 				'default' => '#FFFFFF',
 				'type' => 'option',
 				'capability' => 'edit_theme_options',
-				'sanitize_callback' => 'sanitize_text_field',
+				'sanitize_callback' => 'logincust_sanitize_css_value',
 				'transport' => 'postMessage',
 			)
 		);
@@ -90,7 +90,7 @@ class Form{
 				'default' => '320px',
 				'type' => 'option',
 				'capability' => 'edit_theme_options',
-				'sanitize_callback' => 'esc_html',
+				'sanitize_callback' => 'logincust_sanitize_css_value',
 				'transport' => 'postMessage',
 			)
 		);
@@ -122,7 +122,7 @@ class Form{
 				'default' => '194px',
 				'type' => 'option',
 				'capability' => 'edit_theme_options',
-				'sanitize_callback' => 'esc_html',
+				'sanitize_callback' => 'logincust_sanitize_css_value',
 				'transport' => 'postMessage',
 			)
 		);
@@ -151,10 +151,10 @@ class Form{
 		$wp_customize->add_setting(
 			'login_customizer_options[logincust_form_padding]',
 			array(
-				'default' => '26px 24px 46px',
+				'default' => '26px 24px 26px',
 				'type' => 'option',
 				'capability' => 'edit_theme_options',
-				'sanitize_callback' => 'esc_html',
+				'sanitize_callback' => 'logincust_sanitize_css_value',
 				'transport' => 'postMessage',
 			)
 		);
@@ -164,7 +164,7 @@ class Form{
 				$wp_customize,
 				'login_customizer_options[logincust_form_padding]',
 				array(
-					'label' => __( 'Padding', 'login-customizer' ),
+					'label' => __( 'Padding (px)', 'login-customizer' ),
 					'section' => 'logincust_form_section',
 					'priority' => 25,
 					'settings' => 'login_customizer_options[logincust_form_padding]',
@@ -178,7 +178,7 @@ class Form{
 				'default' => '0px',
 				'type' => 'option',
 				'capability' => 'edit_theme_options',
-				'sanitize_callback' => 'esc_html',
+				'sanitize_callback' => 'logincust_sanitize_css_value',
 				'transport' => 'postMessage',
 			)
 		);
@@ -210,7 +210,7 @@ class Form{
 				'default' => '3px',
 				'type' => 'option',
 				'capability' => 'edit_theme_options',
-				'sanitize_callback' => 'esc_html',
+				'sanitize_callback' => 'logincust_sanitize_css_value',
 				'transport' => 'postMessage',
 			)
 		);
@@ -239,10 +239,10 @@ class Form{
 		$wp_customize->add_setting(
 			'login_customizer_options[logincust_form_shadow]',
 			array(
-				'default' => 'rgba(0,0,0, 0.13)',
+				'default' => 'rgba(0,0,0, 0.04)',
 				'type' => 'option',
 				'capability' => 'edit_theme_options',
-				'sanitize_callback' => 'sanitize_text_field',
+				'sanitize_callback' => 'logincust_sanitize_css_value',
 				'transport' => 'postMessage',
 			)
 		);

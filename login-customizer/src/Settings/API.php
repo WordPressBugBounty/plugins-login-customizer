@@ -545,8 +545,13 @@ defined( 'ABSPATH' ) || exit;
     public function show_forms() {
       ?>
       <div class="metabox-holder logincust-settings">
-        <?php foreach ( $this->settings_sections as $form ) : ?>
-          <div id="<?php echo $form['id']; ?>" class="group" style="display: none;">
+        <?php
+        // The first tab is visible from the start, so the page doesn't jump while it loads.
+        $is_first = true;
+        foreach ( $this->settings_sections as $form ) :
+          ?>
+          <div id="<?php echo $form['id']; ?>" class="group"<?php echo $is_first ? '' : ' style="display: none;"'; ?>>
+          <?php $is_first = false; ?>
             <form method="post" action="options.php">
               <?php
               do_action( 'wsa_form_top_' . $form['id'], $form );
@@ -565,6 +570,7 @@ defined( 'ABSPATH' ) || exit;
 	  </div>
 	  <!-- Plugin Support Advertisement -->
       <div class="logincust-advertise">
+				<?php Analytify_MCP::render_sidebar_card(); ?>
         <div class="logincust-support">
           <h3><span class="dashicons dashicons-editor-help"></span>&nbsp;&nbsp;<?php _e( 'Plugin Support', 'login-customizer' ); ?></h3>
           <hr style=" border-top: 1px solid #000; border-bottom: none">
@@ -592,15 +598,14 @@ defined( 'ABSPATH' ) || exit;
         // $('.wp-color-picker-field').wpColorPicker();
 
         // Switches option sections
-        $('.group').hide();
         var activetab = '';
         if (typeof(localStorage) != 'undefined' ) {
           activetab = localStorage.getItem("activetab");
         }
-        if (activetab != '' && $(activetab).length ) {
-          $(activetab).fadeIn();
-        } else {
-          $('.group:first').fadeIn();
+        // The first tab is already visible; only switch when another one was open last.
+        if ( activetab && $('.group').index( $( activetab ) ) > 0 ) {
+          $('.group').hide();
+          $(activetab).show();
         }
         $('.group .collapsed').each(function(){
           $(this).find('input:checked').parent().parent().parent().nextAll().each(

@@ -37,6 +37,12 @@ defined( 'ABSPATH' ) || exit;
 		<title><?php echo esc_attr( $login_title ); ?></title>
 		<?php
 			wp_enqueue_style( 'login' );
+			wp_enqueue_style( 'dashicons' );
+			wp_enqueue_script( 'user-profile' );
+			if ( function_exists( 'wp_get_toggletip' ) ) {
+				wp_enqueue_style( 'wp-tooltip' );
+				wp_enqueue_script( 'wp-tooltip' );
+			}
 			do_action( 'login_enqueue_scripts' );
 			do_action( 'login_head' );
 		?>
@@ -90,12 +96,36 @@ defined( 'ABSPATH' ) || exit;
 					<label for="user_login"><?php _e( 'Username or Email Address', 'login-customizer' ); ?></label>
 					<input type="text" name="log" id="user_login" class="input" value="<?php echo esc_attr( $user_login ); ?>" size="20" autocapitalize="off" />
 				</p>
-				<p>
+				<div class="user-pass-wrap">
 					<label for="user_pass"><?php _e( 'Password', 'login-customizer' ); ?></label>
-					<input type="password" name="pwd" id="user_pass" class="input" value="" size="20" />
-				</p>
+					<div class="wp-pwd">
+						<input type="password" name="pwd" id="user_pass" class="input password-input" value="" size="20" />
+						<?php // Same eye button core prints; styled by core's login.css. ?>
+						<button type="button" class="button button-secondary wp-hide-pw hide-if-no-js" data-toggle="0" aria-label="<?php esc_attr_e( 'Show password', 'login-customizer' ); ?>">
+							<span class="dashicons dashicons-visibility" aria-hidden="true"></span>
+						</button>
+					</div>
+				</div>
 				<?php do_action( 'login_form' ); ?>
-				<p class="forgetmenot"><label for="rememberme"><input name="rememberme" type="checkbox" id="rememberme" value="forever" /> <?php esc_html_e( 'Remember Me', 'login-customizer' ); ?></label></p>
+				<p class="forgetmenot">
+					<input name="rememberme" type="checkbox" id="rememberme" value="forever" />
+					<label for="rememberme"><?php esc_html_e( 'Remember Me', 'login-customizer' ); ?></label>
+					<?php
+					// WordPress 7.1+ shows a help toggletip next to "Remember Me"; mirror it when available.
+					if ( function_exists( 'wp_get_toggletip' ) ) {
+						echo wp_get_toggletip( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+							apply_filters(
+								'login_remember_me_help_text',
+								__( 'Selecting "Remember Me" increases the length of time until you&#8217;re asked to log in again on this device. To keep your account secure, use this option only on your personal devices.' ) // phpcs:ignore WordPress.WP.I18n.MissingArgDomain
+							),
+							array(
+								'id'    => 'rememberme-help-toggletip',
+								'label' => __( 'Help' ), // phpcs:ignore WordPress.WP.I18n.MissingArgDomain
+							)
+						);
+					}
+					?>
+				</p>
 				<p class="submit">
 					<input type="submit" name="wp-submit" id="wp-submit" class="button button-primary button-large" value="<?php esc_attr_e( 'Log In', 'login-customizer' ); ?>" />
 				</p>
@@ -115,7 +145,8 @@ defined( 'ABSPATH' ) || exit;
 				<a href="<?php echo esc_url( home_url( '/' ) ); ?>">
 					<?php
 						/* translators: %s: site title */
-						printf( _x( '&larr; Back to %s', 'site', 'login-customizer' ), get_bloginfo( 'title', 'display' ) );
+						// Core's own string, so the preview reads (and is translated) like the live page.
+						printf( _x( '&larr; Go to %s', 'site' ), get_bloginfo( 'title', 'display' ) ); // phpcs:ignore WordPress.WP.I18n.MissingArgDomain, WordPress.Security.EscapeOutput
 					?>
 				</a>
 			</p>
@@ -155,8 +186,8 @@ defined( 'ABSPATH' ) || exit;
 						<form id="language-switcher" action="" method="get">
 
 							<label for="language-switcher-locales">
-								<span class="dashicons dashicons-translation" aria-hidden="true"></span>
-								<span class="screen-reader-text"><?php _e( 'Language' ); ?></span>
+								<?php // Same label core prints, with visible text. ?>
+								<?php _e( 'Language' ); // phpcs:ignore WordPress.WP.I18n.MissingArgDomain, WordPress.Security.EscapeOutput ?><span class="dashicons dashicons-translation" aria-hidden="true"></span>
 							</label>
 
 							<?php
@@ -206,12 +237,6 @@ defined( 'ABSPATH' ) || exit;
 			}
 
 			do_action( 'login_footer' );
-			$options = get_option( 'login_customizer_options' );
-
-			if( isset( $options['logincust_other_js'] ) && !empty( $options['logincust_other_js'] ) ){
-				echo '<script type="text/javascript">' . $options['logincust_other_js'] . '</script>';
-
-			}
 		?>
 	</body>
 </html>

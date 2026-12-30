@@ -11,6 +11,10 @@
  */
 namespace LoginCustomizer\Includes;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
+
 class Compatibility {
 
 	public function __construct() {

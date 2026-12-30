@@ -106,6 +106,13 @@ class Other{
 					'label' => __( 'Disable Privacy policy?', 'login-customizer' ),
 					'section' => 'logincust_other_section',
 					'priority' => 10,
+					// Nothing to hide until a Privacy Policy page exists, so lock the toggle and point to where it is created.
+					'disabled' => ! get_privacy_policy_url(),
+					'description' => get_privacy_policy_url() ? '' : sprintf(
+						/* translators: %s: link to the Privacy settings screen. */
+						__( 'No Privacy Policy page is set yet. %s to enable this option.', 'login-customizer' ),
+						'<a href="' . esc_url( admin_url( 'options-privacy.php' ) ) . '" target="_blank" rel="noopener">' . esc_html__( 'Create one', 'login-customizer' ) . '</a>'
+					),
 					'settings' => 'login_customizer_options[logincust_privacy_policy_link]',
 				)
 			)
@@ -140,7 +147,7 @@ class Other{
 				'default' => '13px',
 				'type' => 'option',
 				'capability' => 'edit_theme_options',
-				'sanitize_callback' => 'esc_html',
+				'sanitize_callback' => 'logincust_sanitize_css_value',
 				'transport' => 'postMessage',
 			)
 		);
@@ -169,7 +176,7 @@ class Other{
 		$wp_customize->add_setting(
 			'login_customizer_options[logincust_other_color]',
 			array(
-				'default' => '#999',
+				'default' => '#50575E',
 				'type' => 'option',
 				'capability' => 'edit_theme_options',
 				'sanitize_callback' => 'sanitize_hex_color',
@@ -193,7 +200,7 @@ class Other{
 		$wp_customize->add_setting(
 			'login_customizer_options[logincust_other_color_hover]',
 			array(
-				'default' => '#2EA2CC',
+				'default' => '#183AD6',
 				'type' => 'option',
 				'capability' => 'edit_theme_options',
 				'sanitize_callback' => 'sanitize_hex_color',

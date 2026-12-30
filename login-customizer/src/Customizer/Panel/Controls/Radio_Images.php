@@ -25,6 +25,10 @@
  */
 namespace LoginCustomizer\Customizer\Panel\Controls;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
+
 include_once ABSPATH . 'wp-includes/class-wp-customize-control.php';
 
 class Radio_Images extends \WP_Customize_Control {

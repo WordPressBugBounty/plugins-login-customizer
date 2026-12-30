@@ -38,7 +38,7 @@ class Code{
 			'login_customizer_options[logincust_other_css]',
 			array(
 				'type' => 'option',
-				'capability' => 'edit_theme_options',
+				'capability' => 'edit_css',
 			)
 		);
 
@@ -60,7 +60,7 @@ class Code{
 			'login_customizer_options[logincust_other_js]',
 			array(
 				'type' => 'option',
-				'capability' => 'edit_theme_options',
+				'capability' => 'unfiltered_html',
 			)
 		);
 

@@ -67,7 +67,7 @@ class Fields{
 				'default' => '100%',
 				'type' => 'option',
 				'capability' => 'edit_theme_options',
-				'sanitize_callback' => 'esc_html',
+				'sanitize_callback' => 'logincust_sanitize_css_value',
 				'transport' => 'postMessage',
 			)
 		);
@@ -96,10 +96,10 @@ class Fields{
 		$wp_customize->add_setting(
 			'login_customizer_options[logincust_field_font_size]',
 			array(
-				'default' => '24px',
+				'default' => '16px',
 				'type' => 'option',
 				'capability' => 'edit_theme_options',
-				'sanitize_callback' => 'esc_html',
+				'sanitize_callback' => 'logincust_sanitize_css_value',
 				'transport' => 'postMessage',
 			)
 		);
@@ -131,7 +131,7 @@ class Fields{
 				'default' => '1px',
 				'type' => 'option',
 				'capability' => 'edit_theme_options',
-				'sanitize_callback' => 'esc_html',
+				'sanitize_callback' => 'logincust_sanitize_css_value',
 				'transport' => 'postMessage',
 			)
 		);
@@ -160,7 +160,7 @@ class Fields{
 		$wp_customize->add_setting(
 			'login_customizer_options[logincust_field_border_color]',
 			array(
-				'default' => '#DDD',
+				'default' => '#8C8F94',
 				'type' => 'option',
 				'capability' => 'edit_theme_options',
 				'sanitize_callback' => 'sanitize_hex_color',
@@ -184,10 +184,10 @@ class Fields{
 		$wp_customize->add_setting(
 			'login_customizer_options[logincust_field_radius]',
 			array(
-				'default' => '0px',
+				'default' => '2px',
 				'type' => 'option',
 				'capability' => 'edit_theme_options',
-				'sanitize_callback' => 'esc_html',
+				'sanitize_callback' => 'logincust_sanitize_css_value',
 				'transport' => 'postMessage',
 			)
 		);
@@ -240,10 +240,10 @@ class Fields{
 		$wp_customize->add_setting(
 			'login_customizer_options[logincust_field_margin]',
 			array(
-				'default' => '2px 6px 16px 0px',
+				'default' => '0px 6px 16px 0px',
 				'type' => 'option',
 				'capability' => 'edit_theme_options',
-				'sanitize_callback' => 'esc_html',
+				'sanitize_callback' => 'logincust_sanitize_css_value',
 				'transport' => 'postMessage',
 			)
 		);
@@ -253,7 +253,7 @@ class Fields{
 				$wp_customize,
 				'login_customizer_options[logincust_field_margin]',
 				array(
-					'label' => __( 'Margin', 'login-customizer' ),
+					'label' => __( 'Margin (px)', 'login-customizer' ),
 					'section' => 'logincust_field_section',
 					'priority' => 35,
 					'settings' => 'login_customizer_options[logincust_field_margin]',
@@ -264,10 +264,10 @@ class Fields{
 		$wp_customize->add_setting(
 			'login_customizer_options[logincust_field_padding]',
 			array(
-				'default' => '3px 3px 3px 3px',
+				'default' => '3px 5px 3px 5px',
 				'type' => 'option',
 				'capability' => 'edit_theme_options',
-				'sanitize_callback' => 'esc_html',
+				'sanitize_callback' => 'logincust_sanitize_css_value',
 				'transport' => 'postMessage',
 			)
 		);
@@ -277,7 +277,7 @@ class Fields{
 				$wp_customize,
 				'login_customizer_options[logincust_field_padding]',
 				array(
-					'label' => __( 'Padding', 'login-customizer' ),
+					'label' => __( 'Padding (px)', 'login-customizer' ),
 					'section' => 'logincust_field_section',
 					'priority' => 40,
 					'settings' => 'login_customizer_options[logincust_field_padding]',
@@ -312,7 +312,7 @@ class Fields{
 		$wp_customize->add_setting(
 			'login_customizer_options[logincust_field_color]',
 			array(
-				'default' => '#333',
+				'default' => '#1E1E1E',
 				'type' => 'option',
 				'capability' => 'edit_theme_options',
 				'sanitize_callback' => 'sanitize_hex_color',
@@ -336,7 +336,7 @@ class Fields{
 		$wp_customize->add_setting(
 			'login_customizer_options[logincust_field_label]',
 			array(
-				'default' => '#777',
+				'default' => '#3C434A',
 				'type' => 'option',
 				'capability' => 'edit_theme_options',
 				'sanitize_callback' => 'sanitize_hex_color',
@@ -363,7 +363,7 @@ class Fields{
 				'default' => '14px',
 				'type' => 'option',
 				'capability' => 'edit_theme_options',
-				'sanitize_callback' => 'esc_html',
+				'sanitize_callback' => 'logincust_sanitize_css_value',
 				'transport' => 'postMessage',
 			)
 		);
